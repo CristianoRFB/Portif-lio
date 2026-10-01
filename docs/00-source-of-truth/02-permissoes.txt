@@ -1,0 +1,11 @@
+MATRIZ DE PERMISSÕES
+
+Estados: OPEN = visível e acessível; LOCK = visível e requer desafio de escopo único; HIDDEN = ausente da navegação e sem abertura de desafio; VARIANT = conteúdo substituído pela variante da audiência. Valores de conteúdo profissional “via LinkedIn” dependem de URL real.
+
+PERSONAL (Discord, TikTok e entrada direta): Home pessoal/VARIANT; About pessoal/VARIANT; Projects e detalhes OPEN; Games OPEN; Discord OPEN; GitHub LOCK; LinkedIn HIDDEN; Currículo HIDDEN; identidade profissional HIDDEN. Redes pessoais cadastradas OPEN.
+
+HYBRID (Instagram): Home VARIANT; About híbrido; Projects/detalhes e Games OPEN; Discord LOCK; GitHub LOCK; LinkedIn OPEN; Currículo HIDDEN; identidade profissional somente via LinkedIn. Redes pessoais cadastradas OPEN.
+
+PROFESSIONAL: Home profissional; About profissional; Projects/detalhes OPEN; Games HIDDEN; Discord e redes pessoais HIDDEN; GitHub OPEN; LinkedIn OPEN; Currículo OPEN como página, mas arquivo ainda indisponível.
+
+Auditar DOM, links, cards e deep links. HIDDEN não pode aparecer em markup navegável. A concessão LOCK permanece restrita ao par recurso/desafio.

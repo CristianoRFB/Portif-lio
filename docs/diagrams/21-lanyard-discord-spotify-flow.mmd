@@ -1,0 +1,7 @@
+flowchart TD
+  ProfessionalPolicy --> NoLanyardCall
+  PersonalOrHybridHome --> DiscordIDConfigured
+  DiscordIDConfigured -->|no| SpotifyUnavailableFallback
+  DiscordIDConfigured -->|yes| LanyardTimeoutCall --> ActiveTrackAndArtwork
+  ActiveTrackAndArtwork -->|yes| CurrentTrackAndRealCover
+  ActiveTrackAndArtwork -->|no| SpotifyUnavailableFallback

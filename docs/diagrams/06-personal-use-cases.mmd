@@ -1,0 +1,7 @@
+flowchart TD
+  DiscordOrTikTokVisitor --> PersonalHome --> GamesAndSocialOpen
+  PersonalHome --> ProjectsOpen
+  PersonalHome --> GitHubLock --> GitHubChallenge
+  GitHubChallenge -->|configured match| ScopedGitHubGrant
+  GitHubChallenge -->|missing verifier| FailClosed
+  PersonalHome -. hidden .-> LinkedInAndCurriculum

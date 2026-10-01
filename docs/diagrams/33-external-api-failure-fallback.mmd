@@ -1,0 +1,8 @@
+flowchart TD
+  StaticFirstRender --> OptionalAPIRequest --> TimeoutCheck
+  TimeoutCheck -->|timeout| LocalFallback
+  TimeoutCheck -->|response| ValidatePayload
+  ValidatePayload -->|valid| NormalizeData
+  ValidatePayload -->|invalid| LocalFallback
+  NormalizeData --> EnhanceAfterRender
+  LocalFallback --> EnhanceAfterRender

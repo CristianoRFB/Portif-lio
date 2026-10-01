@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Locked
+  Locked --> ChallengeShown: policy permits gate
+  ChallengeShown --> ControlsUnavailable: verifier incomplete; disable answer controls
+  ControlsUnavailable --> Locked: dialog closed
+  ChallengeShown --> Validating: configured verifier; submit answer
+  Validating --> Locked: mismatch or invalid scope
+  Validating --> Granted: digest matches
+  Granted --> Open: same resource and challenge
+  Open --> [*]: session ends or store clears

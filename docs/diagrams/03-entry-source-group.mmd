@@ -1,0 +1,17 @@
+flowchart TD
+  subgraph SOCIAL
+    Direct
+    Discord
+    TikTok
+  end
+  subgraph HYBRID
+    Instagram
+  end
+  subgraph PROFESSIONAL
+    ProfessionalEntry
+  end
+  Direct --> PersonalPolicy
+  Discord --> PersonalPolicy
+  TikTok --> PersonalPolicy
+  Instagram --> HybridPolicy
+  ProfessionalEntry --> ProfessionalPolicy

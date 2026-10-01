@@ -1,0 +1,7 @@
+ACCESS ROUTER
+
+Entrada: hash da URL, por exemplo #discord/projects, #tiktok, #instagram/about, #professional/projects e #about.
+
+Mapeamento: discord → source DISCORD / group SOCIAL / policy PERSONAL; tiktok → TIKTOK / SOCIAL / PERSONAL; instagram → INSTAGRAM / HYBRID / HYBRID; professional → PROFESSIONAL / PROFESSIONAL / PROFESSIONAL; hash sem prefixo → DIRECT / SOCIAL / PERSONAL.
+
+O router aceita somente páginas da allowlist, extrai slug de projeto e usa home como fallback para rota/página desconhecida. Não usa query string como contexto de permissão. Hashes são rotas de cliente estáticas compatíveis com refresh do documento raiz.

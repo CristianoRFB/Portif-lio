@@ -1,0 +1,8 @@
+DESAFIOS E CONCESSÕES
+
+CHALLENGE_GITHUB: pergunta “Qual o meu terceiro nome?”; recurso concedido: somente GitHub; policies PERSONAL e HYBRID.
+CHALLENGE_DISCORD_INSTAGRAM: pergunta “Qual o ponto da carne que eu mais gosto?”; recurso concedido: somente Discord; policy HYBRID.
+
+Nenhuma resposta foi fornecida/configurada nesta implementação. Salt e digest permanecem vazios; a validação falha de forma fechada. Enquanto o verifier não estiver completo, a pergunta aparece, a interface informa que a verificação está indisponível e mantém resposta/envio desativados. Não inserir respostas em HTML, JavaScript, testes de produção, docs ou histórico Git. Teste positivo usa exclusivamente fixture sintética.
+
+Entrada normalizada: NFC, trim e minúsculas pt-BR; SHA-256 de salt + entrada. Isto é barreira casual client-side, não controle seguro contra inspeção do cliente. Grants ficam em sessionStorage, com fallback em memória, e são isolados por resourceId + challengeId.

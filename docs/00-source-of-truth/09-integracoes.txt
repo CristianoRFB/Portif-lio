@@ -1,0 +1,7 @@
+INTEGRAÇÕES
+
+GitHub REST API pública: perfil CristianoRFB e repositórios públicos somente quando a policy PROFESSIONAL pede esses dados; timeout, cache de 15 minutos e fallback estático. Sem token. O perfil público também fornece um destino LinkedIn sem parâmetros de rastreamento; o HTTP desse destino não foi validado.
+Lanyard/Spotify: DISABLED até existir Discord user ID público consentido. Se habilitada, Spotify só é “ouvindo agora” quando atividade e capa válidas vierem da resposta; capa é artwork da faixa.
+Counter API: sem endpoint/provedor ou requisito de contagem real; não implementado. Um link de canal do YouTube foi recuperado do mapeamento histórico em `assistant_context.json`; o provider/API continua desativado sem chave. Instagram e Discord seguem sem destino externo cadastrado. Não adicionar OAuth de Meta para conteúdo público básico.
+
+Estados são específicos da superfície: integração no código, resposta API no ambiente de auditoria e renderização do site não equivalem; conferir integration-audit.md.

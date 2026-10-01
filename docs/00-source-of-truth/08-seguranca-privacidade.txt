@@ -1,0 +1,7 @@
+SEGURANÇA E PRIVACIDADE
+
+Não embutir tokens, respostas de desafio, credenciais ou dados privados. APIs públicas são chamadas do navegador sem autenticação. Links externos exigem HTTPS, avatar GitHub é validado pelo host e texto remoto é escapado. Nenhuma resposta de desafio é persistida. Concessões duram apenas na sessão.
+
+Separação de identidade é política e estrutura de renderização: Professional não inclui mídia pessoal, presença Discord/Spotify ou links sociais pessoais. Instagram é a única ponte híbrida; LinkedIn só aparece quando sua URL real estiver cadastrada. Não alegar que hash client-side protege segredo.
+
+Cache session/local pode guardar dados públicos e tema; o usuário pode apagá-lo. Sem analytics, counter ou OAuth ativos. GitHub Pages pode aplicar sua própria retenção de logs.

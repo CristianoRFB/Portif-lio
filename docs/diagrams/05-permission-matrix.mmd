@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph PERSONAL
+    PA[Home and About: VARIANT]
+    PB[Projects and details: OPEN]
+    PC[Games and Discord: OPEN]
+    PD[GitHub: LOCK]
+    PE[LinkedIn, curriculum, professional identity: HIDDEN]
+    PF[Configured social links: OPEN]
+  end
+  subgraph HYBRID
+    HA[Home and About: HYBRID VARIANT]
+    HB[Projects, details, Games: OPEN]
+    HC[Discord: LOCK]
+    HD[GitHub: LOCK]
+    HE[LinkedIn: OPEN]
+    HF[Curriculum: HIDDEN]
+    HG[Professional identity: via LinkedIn]
+    HH[Configured social links: OPEN]
+  end
+  subgraph PROFESSIONAL
+    IA[Home and About: PROFESSIONAL VARIANT]
+    IB[Projects and details: OPEN]
+    IC[GitHub and LinkedIn: OPEN]
+    ID[Curriculum page: OPEN]
+    IE[Professional identity: OPEN]
+    IF[Games, Discord, personal socials: HIDDEN]
+  end

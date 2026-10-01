@@ -1,0 +1,9 @@
+flowchart TD
+  AudiencePolicy --> NavigationResolver --> AllowedPageIDs
+  RequestedPage --> PageCheck
+  AllowedPageIDs --> PageCheck
+  PageCheck -->|allowed| RenderPage
+  PageCheck -->|denied| Home
+  ProjectSlug --> ExistsCheck
+  ExistsCheck -->|valid| ProjectDetail
+  ExistsCheck -->|invalid| Home

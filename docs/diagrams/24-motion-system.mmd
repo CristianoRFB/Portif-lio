@@ -1,0 +1,5 @@
+flowchart TD
+  AudienceMotionIntent --> ReadDeviceAndPreference --> ReducedMotionCheck
+  ReducedMotionCheck -->|yes| LowMotionAndNoGIF
+  ReducedMotionCheck -->|no| DeviceTier --> HighOrMediumOrLow
+  HighOrMediumOrLow --> DecorativeMotionOnly

@@ -1,0 +1,11 @@
+flowchart TD
+  SelectProject --> ResolveSlug --> ProjectExists
+  ProjectExists -->|no| ReturnHome
+  ProjectExists -->|yes| PublicDescriptionExists
+  PublicDescriptionExists -->|yes| ShowObservedMetadata
+  PublicDescriptionExists -->|no| ShowTitleAndAvailableMetadata
+  ShowObservedMetadata --> CheckGitHubRule
+  ShowTitleAndAvailableMetadata --> CheckGitHubRule
+  CheckGitHubRule -->|HIDDEN| NoRepositoryAction
+  CheckGitHubRule -->|OPEN| RepositoryLink
+  CheckGitHubRule -->|LOCK| GitHubChallenge

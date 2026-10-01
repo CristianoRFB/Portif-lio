@@ -1,0 +1,6 @@
+flowchart TD
+  Hash --> SourceMatch --> ParsePageAndSlug --> Allowlist
+  Allowlist -->|allowed| Context
+  Allowlist -->|unknown| HomeFallback
+  Context --> Resolvers
+  HomeFallback --> Resolvers

@@ -1,0 +1,7 @@
+CONTENT RESOLVER
+
+Personal usa identidade “7 / Zvekt7” e conteúdo pessoal. Instagram usa variante híbrida pessoal/técnica. Professional usa nome, bio, avatar e projetos públicos do GitHub, com fallback estático baseado no perfil público. O currículo continua OPEN como página: mostra apenas bio, projetos e tecnologias detectadas nos repositórios, sem fingir existir um PDF. Dados remotos são tratados como texto e escapados antes de renderizar.
+
+Projetos estáticos de fallback refletem metadados públicos observados nos repositórios do perfil CristianoRFB; descrição, linguagem e URLs só aparecem quando observadas. Não atribuir nível técnico, métricas, atividade ou depoimentos não comprovados.
+
+Assets: ícone/GIF e galeria são pessoais/híbridos apenas. A foto de perfil do GitHub é reservada ao contexto Professional. Spotify usa capa real da faixa ativa quando fornecida pela integração; sem atividade, mostrar estado indisponível com ícone Spotify. Recursos OPEN sem URL HTTPS segura não geram cards inertes; aparecem quando o destino é cadastrado.

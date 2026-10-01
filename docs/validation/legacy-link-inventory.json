@@ -1,0 +1,688 @@
+{
+  "source": "index.html before V2 shell replacement",
+  "auditedAt": "2026-10-01",
+  "total": 30,
+  "configuredHttpsHref": 9,
+  "placeholders": 21,
+  "runtimeHttpChecks": {
+    "attempted": 9,
+    "runtimeValidated": [
+      "github"
+    ],
+    "notRuntimeValidated": [
+      "bluesky",
+      "pinterest",
+      "spotify",
+      "steam",
+      "tiktok",
+      "twitch",
+      "whatsapp",
+      "myanimelist"
+    ],
+    "note": "A ferramenta HTTP do ambiente abriu o perfil público do GitHub; os outros oito destinos não puderam ser confirmados e não foram classificados como BROKEN."
+  },
+  "entries": [
+    {
+      "id": "voice-portfolio",
+      "name": "Portifolio de Dublagens",
+      "href": "#",
+      "platform": "professional",
+      "category": "contact",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "dubbing-drive",
+      "name": "Dublagens (Drive Direto)",
+      "href": "#",
+      "platform": "drive",
+      "category": "contact",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "littlelink",
+      "name": "LittleLink",
+      "href": "#",
+      "platform": "website",
+      "category": "reference",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "template attribution placeholder",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "href": "https://bsky.app/profile/did:plc:rdedejocimir7ubc5to5siu2",
+      "platform": "bluesky",
+      "category": "social",
+      "functional": true,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": true,
+      "notes": "href HTTPS preservado do HTML legado; status externo atual não foi confirmado neste ambiente.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED"
+    },
+    {
+      "id": "devto",
+      "name": "Dev.to",
+      "href": "#",
+      "platform": "devto",
+      "category": "professional",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "href": "#",
+      "platform": "discord",
+      "category": "social",
+      "functional": false,
+      "featured": true,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "LOCK",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "destination missing; policy remains PERSONAL OPEN and HYBRID LOCK",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "href": "https://github.com/CristianoRFB",
+      "platform": "github",
+      "category": "code",
+      "functional": true,
+      "featured": true,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "LOCK",
+        "HYBRID": "LOCK",
+        "PROFESSIONAL": "OPEN"
+      },
+      "dynamicIntegration": "github-public",
+      "preserved": true,
+      "notes": "perfil público abriu na verificação somente leitura; isso confirma a página de perfil, não todos os repositórios.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "RUNTIME_VALIDATED"
+    },
+    {
+      "id": "google-play",
+      "name": "Google Play Store",
+      "href": "#",
+      "platform": "google-play",
+      "category": "projects",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "href": "#",
+      "platform": "instagram",
+      "category": "social",
+      "functional": false,
+      "featured": true,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "destination missing; user-provided visual assets do not identify account URL",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "href": "#",
+      "platform": "linkedin",
+      "category": "professional",
+      "functional": false,
+      "featured": true,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "OPEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "destination missing; do not infer URL",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "onlyfans-18",
+      "name": "OnlyFans (18+)",
+      "href": "#",
+      "platform": "onlyfans",
+      "category": "social",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "href": "https://br.pinterest.com/crisfbueno10/",
+      "platform": "pinterest",
+      "category": "social",
+      "functional": true,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": true,
+      "notes": "href HTTPS preservado do HTML legado; status externo atual não foi confirmado neste ambiente.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "href": "#",
+      "platform": "reddit",
+      "category": "social",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "href": "#",
+      "platform": "snapchat",
+      "category": "social",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "href": "https://open.spotify.com/user/31cmfte4hzafqchjxmwl5wey7qci",
+      "platform": "spotify",
+      "category": "music",
+      "functional": true,
+      "featured": true,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": "lanyard-spotify",
+      "preserved": true,
+      "notes": "href HTTPS preservado do HTML legado; status externo atual não foi confirmado neste ambiente.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "href": "https://steamcommunity.com/profiles/76561199849309966",
+      "platform": "steam",
+      "category": "games",
+      "functional": true,
+      "featured": true,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": true,
+      "notes": "href HTTPS preservado do HTML legado; status externo atual não foi confirmado neste ambiente.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "href": "#",
+      "platform": "telegram",
+      "category": "contact",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "href": "#",
+      "platform": "threads",
+      "category": "social",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "href": "https://www.tiktok.com/@svekte.seven.7",
+      "platform": "tiktok",
+      "category": "social",
+      "functional": true,
+      "featured": true,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": true,
+      "notes": "href HTTPS preservado do HTML legado; status externo atual não foi confirmado neste ambiente.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED"
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "href": "https://www.twitch.tv/bnadarlinglv",
+      "platform": "twitch",
+      "category": "social",
+      "functional": true,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": true,
+      "notes": "href HTTPS preservado do HTML legado; status externo atual não foi confirmado neste ambiente.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED"
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "href": "https://wa.me/5517996543360",
+      "platform": "whatsapp",
+      "category": "contact",
+      "functional": true,
+      "featured": true,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": true,
+      "notes": "href HTTPS preservado do HTML legado; status externo atual não foi confirmado neste ambiente.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED"
+    },
+    {
+      "id": "x",
+      "name": "Follow on X",
+      "href": "#",
+      "platform": "x",
+      "category": "social",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "myanimelist",
+      "name": "MyAnimeList",
+      "href": "https://myanimelist.net/profile/svetke",
+      "platform": "myanimelist",
+      "category": "media",
+      "functional": true,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "OPEN",
+        "HYBRID": "OPEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": true,
+      "notes": "href HTTPS preservado do HTML legado; status externo atual não foi confirmado neste ambiente.",
+      "classification": "VALID_URL",
+      "status": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED"
+    },
+    {
+      "id": "youtube-music",
+      "name": "Listen on YouTube Music",
+      "href": "#",
+      "platform": "youtube-music",
+      "category": "music",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "view-code",
+      "name": "View the code",
+      "href": "#",
+      "platform": "code",
+      "category": "projects",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "homelab",
+      "name": "Homelab Setup",
+      "href": "#",
+      "platform": "homelab",
+      "category": "projects",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "email-portfolio",
+      "name": "Email Us",
+      "href": "#",
+      "platform": "email",
+      "category": "contact",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "duplicate placeholder 1 of 2; no address supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "email-contact",
+      "name": "Email Us",
+      "href": "#",
+      "platform": "email",
+      "category": "contact",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "duplicate placeholder 2 of 2; no address supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "homepage",
+      "name": "Visit Homepage",
+      "href": "#",
+      "platform": "homepage",
+      "category": "reference",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    },
+    {
+      "id": "send-message",
+      "name": "Send us a message",
+      "href": "#",
+      "platform": "contact-form",
+      "category": "contact",
+      "functional": false,
+      "featured": false,
+      "audience": "Legacy entry; use entryPolicy for resolved visibility",
+      "entryPolicy": {
+        "PERSONAL": "HIDDEN",
+        "HYBRID": "HIDDEN",
+        "PROFESSIONAL": "HIDDEN"
+      },
+      "dynamicIntegration": null,
+      "preserved": false,
+      "notes": "legacy placeholder; no destination supplied",
+      "classification": "PLACEHOLDER",
+      "status": "PLACEHOLDER",
+      "runtimeStatus": "NOT_APPLICABLE"
+    }
+  ],
+  "classificationCounts": {
+    "VALID_URL": 9,
+    "PLACEHOLDER": 21,
+    "BROKEN": 0,
+    "UNKNOWN": 0
+  },
+  "relatedSourceFindings": [
+    {
+      "id": "youtube-channel",
+      "href": "https://www.youtube.com/channel/UCpkDV3Pao95tLkC-TZ9Q2-w",
+      "classification": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED",
+      "source": "assistant_context.json > link_mappings.youtube",
+      "action": "Preservado como recurso youtube no catálogo Links; API/provider permanece desativado."
+    },
+    {
+      "id": "linkedin-profile",
+      "href": "https://www.linkedin.com/in/cristiano-ronaldo-38022033b/",
+      "classification": "VALID_URL",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED",
+      "source": "Link associado ao perfil público GitHub CristianoRFB; parâmetros de rastreamento removidos.",
+      "action": "Preservado como recurso linkedin. A policy segue OPEN em HYBRID e PROFESSIONAL."
+    },
+    {
+      "id": "tiktok-historical-mapping",
+      "href": "https://www.tiktok.com/@s77_cy",
+      "classification": "UNKNOWN",
+      "runtimeStatus": "NOT_RUNTIME_VALIDATED",
+      "source": "assistant_context.json > link_mappings.tiktok",
+      "action": "Não ativado: conflita com o href TikTok presente no HTML legado; requer confirmação de qual perfil manter."
+    }
+  ]
+}

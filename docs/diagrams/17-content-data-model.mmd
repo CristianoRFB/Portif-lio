@@ -1,0 +1,16 @@
+classDiagram
+  class EntrySource {
+    id
+    route
+    sourceGroup
+    policyId
+  }
+  class AudiencePolicy {
+    id
+    identityVariant
+    navigation
+    resources
+  }
+  class Resource { id name href availability }
+  EntrySource --> AudiencePolicy
+  AudiencePolicy --> Resource

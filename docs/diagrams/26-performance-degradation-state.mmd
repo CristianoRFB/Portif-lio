@@ -1,0 +1,7 @@
+stateDiagram-v2
+  [*] --> HIGH
+  HIGH --> MEDIUM: low frame rate
+  MEDIUM --> LOW: low frame rate
+  HIGH --> LOW: reduced motion or limited device
+  LOW --> LOW: content remains usable
+  MEDIUM --> MEDIUM: sufficient frame rate

@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor User
+  participant UI
+  participant Policy
+  participant Verifier
+  participant Session
+  User->>UI: Select locked resource
+  UI->>Policy: Check audience and scope
+  Policy-->>UI: Matching challenge
+  UI->>Verifier: Check verifier configuration
+  alt verifier unavailable
+    UI-->>User: Show unavailable notice and disable answer controls
+    Note over UI,Session: Resource remains LOCKED
+  else verifier configured
+    User->>UI: Submit candidate
+    UI->>Verifier: Normalize, hash and compare
+    alt digest matches and scope is exact
+      Verifier-->>UI: Valid
+      UI->>Session: Grant only the configured resource
+    else mismatch, error or wrong scope
+      Verifier-->>UI: Fail closed
+      Note over UI,Session: Resource remains LOCKED
+    end
+  end

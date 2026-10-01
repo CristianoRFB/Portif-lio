@@ -1,0 +1,12 @@
+classDiagram
+  class Project {
+    slug
+    title
+    description
+    language
+    url
+    homepage
+    updatedAt
+  }
+  class PublicRepository { name html_url description language }
+  PublicRepository ..> Project : normalized fields

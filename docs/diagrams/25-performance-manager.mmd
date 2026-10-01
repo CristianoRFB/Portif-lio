@@ -1,0 +1,7 @@
+flowchart TD
+  WidthTouchCoresMemoryPreference --> DeviceProfile --> ChooseQualityTier
+  ChooseQualityTier --> RenderContentImmediately
+  RenderContentImmediately --> SampleFrameTime --> BudgetCheck
+  BudgetCheck -->|over budget and above LOW| DegradeOneTier --> SampleAgain
+  SampleAgain --> BudgetCheck
+  BudgetCheck -->|within budget or already LOW| KeepTier

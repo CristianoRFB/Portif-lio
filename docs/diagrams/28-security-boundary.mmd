@@ -1,0 +1,6 @@
+flowchart LR
+  Browser --> PublicGitHubAndOptionalLanyard
+  Browser --> LocalThemeAndScopedSessionGrant
+  Browser --> EscapedTextAndHTTPSURLs
+  NoPrivateTokensOrAnswers -. invariant .-> Browser
+  NoBackendOrPrivateStore -. architecture .-> Browser

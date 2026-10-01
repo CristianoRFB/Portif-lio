@@ -1,61 +1,31 @@
 {
-  "project_name": "littlelink",
-  "owner": "sethcottle",
+  "project_name": "svetkeseven.github.io",
+  "owner": "CristianoRFB",
   "created_by": "assistant",
   "date_created": "2025-12-02T00:00:00Z",
-  "description": "Machine-readable context file used by the assistant before making code changes. Includes important files, conventions, and a modification log.",
+  "description": "Site estático SVETKESEVEN V2. Este arquivo preserva histórico V1 e aponta os dados atuais para a arquitetura e auditorias versionadas.",
   "important_files": {
-    "index": "index.html — main page with social buttons and content",
-    "styles": "css/style.css — main styles",
-    "brands": "css/brands.css — brand icons/styles",
-    "images": "images/ — avatars and icons",
-    "privacy": "privacy.html — privacy note",
-    "readme": "README.md — project README"
+    "entry": "index.html — shell estático e rotas do site",
+    "policies": "scripts/v2/data.mjs — source of truth executável das audiências, permissões e recursos",
+    "application": "scripts/v2/app.mjs — renderização e interação",
+    "architecture": "docs/00-source-of-truth/ — decisões e invariantes da V2",
+    "legacy_links": "docs/validation/legacy-link-inventory.json — classificação das 30 âncoras antigas",
+    "diagrams": "docs/diagrams/ — 36 fluxos Mermaid",
+    "tests": "tests/architecture.test.mjs — testes de políticas, desafios, links e integrações"
   },
   "conventions": {
     "html_encoding": "utf-8",
-    "link_target": "external links use target=\"_blank\" and rel=\"noopener\"",
-    "disabled_links": "Use class 'button--disabled' and aria-disabled='true' for placeholders",
-    "css_location": "css/style.css and css/brands.css",
-    "avoid_changes": "Avoid reformatting unrelated files; keep diffs minimal"
+    "external_links": "Usar apenas destinos HTTPS verificados/cadastrados; nunca inventar URL para placeholder.",
+    "permissions": "Manter PERSONAL, HYBRID e PROFESSIONAL centralizadas em scripts/v2/data.mjs; não espalhar checks de origem pela UI.",
+    "challenges": "Nunca armazenar respostas plaintext. Sem verifier com salt e digest, a interface fica fail-closed e desabilitada.",
+    "integrations": "Falha externa deve usar fallback local e nunca bloquear o primeiro render.",
+    "audit": "Usar docs/00-source-of-truth/ e docs/validation/ como referência corrente; o histórico V1 abaixo não descreve a UI V2."
   },
   "link_mappings": {
-    "twitch": {
-      "selector": ".button-twitch",
-      "href": "https://www.twitch.tv/bnadarlinglv"
-    },
-    "tiktok": {
-      "selector": ".button-tiktok",
-      "href": "https://www.tiktok.com/@s77_cy"
-    },
-    "steam": {
-      "selector": ".button-steam-alt",
-      "href": "https://steamcommunity.com/profiles/76561199849309966"
-    },
-    "spotify": {
-      "selector": ".button-spotify-alt",
-      "href": "https://open.spotify.com/user/31cmfte4hzafqchjxmwl5wey7qci"
-    },
-    "pinterest": {
-      "selector": ".button-pinterest",
-      "href": "https://br.pinterest.com/crisfbueno10/"
-    },
-    "youtube": {
-      "selector": ".button-yt-alt",
-      "href": "https://www.youtube.com/channel/UCpkDV3Pao95tLkC-TZ9Q2-w"
-    },
-    "whatsapp": {
-      "selector": ".button-whatsapp",
-      "href": "https://wa.me/5517996543360"
-    },
-    "github": {
-      "selector": ".button-github",
-      "href": "https://github.com/CristianoRFB"
-    },
-    "myanimelist": {
-      "selector": ".button-myanimelist",
-      "href": "https://myanimelist.net/profile/svetke"
-    }
+    "authoritative_catalog": "scripts/v2/data.mjs:RESOURCE_CATALOG",
+    "legacy_classification": "docs/validation/legacy-link-inventory.json",
+    "historical_mapping": "legacy_v1_link_mappings",
+    "tiktok_conflict": "A URL do HTML antigo permanece ativa; o mapeamento alternativo histórico está marcado UNKNOWN e não deve ser ativado sem confirmação."
   },
   "modification_log": [
     {
@@ -184,9 +154,197 @@
       ],
       "description": "Major site overhaul: Added 'Outfit' font, custom interactive cursor, 'glitch' title effect, spotlight button hover effects, 3D tilt profile card, native share button, and noise background overlay.",
       "agent": "assistant"
+    },
+    {
+      "date": "2026-10-01T21:16:07.035555Z",
+      "files_changed": [
+        "README.md",
+        "index.html",
+        "privacy.html",
+        "css/v2.css",
+        "docs/00-source-of-truth/00-contexto-geral.txt",
+        "docs/00-source-of-truth/01-access-router.txt",
+        "docs/00-source-of-truth/02-permissoes.txt",
+        "docs/00-source-of-truth/03-challenges.txt",
+        "docs/00-source-of-truth/04-navegacao.txt",
+        "docs/00-source-of-truth/05-conteudo.txt",
+        "docs/00-source-of-truth/06-motion-system.txt",
+        "docs/00-source-of-truth/07-performance-manager.txt",
+        "docs/00-source-of-truth/08-seguranca-privacidade.txt",
+        "docs/00-source-of-truth/09-integracoes.txt",
+        "docs/00-source-of-truth/10-links-legados.txt",
+        "docs/00-source-of-truth/README.md",
+        "docs/architecture/diagram-index.md",
+        "docs/architecture/implementation-plan.md",
+        "docs/architecture/migration-plan.md",
+        "docs/architecture/proposed-final-structure.md",
+        "docs/diagrams/01-master-architecture.mmd",
+        "docs/diagrams/02-audience-context.mmd",
+        "docs/diagrams/03-entry-source-group.mmd",
+        "docs/diagrams/04-access-router.mmd",
+        "docs/diagrams/05-permission-matrix.mmd",
+        "docs/diagrams/06-personal-use-cases.mmd",
+        "docs/diagrams/07-instagram-hybrid-use-cases.mmd",
+        "docs/diagrams/08-professional-use-cases.mmd",
+        "docs/diagrams/09-challenge-use-cases.mmd",
+        "docs/diagrams/10-challenge-sequence.mmd",
+        "docs/diagrams/11-entry-sequence.mmd",
+        "docs/diagrams/12-unlock-state-machine.mmd",
+        "docs/diagrams/13-navigation-resolver.mmd",
+        "docs/diagrams/14-content-resolver.mmd",
+        "docs/diagrams/15-component-architecture.mmd",
+        "docs/diagrams/16-frontend-module-architecture.mmd",
+        "docs/diagrams/17-content-data-model.mmd",
+        "docs/diagrams/18-project-model.mmd",
+        "docs/diagrams/19-link-model.mmd",
+        "docs/diagrams/20-integration-architecture.mmd",
+        "docs/diagrams/21-lanyard-discord-spotify-flow.mmd",
+        "docs/diagrams/22-github-integration-flow.mmd",
+        "docs/diagrams/23-counter-integration-flow.mmd",
+        "docs/diagrams/24-motion-system.mmd",
+        "docs/diagrams/25-performance-manager.mmd",
+        "docs/diagrams/26-performance-degradation-state.mmd",
+        "docs/diagrams/27-responsive-strategy.mmd",
+        "docs/diagrams/28-security-boundary.mmd",
+        "docs/diagrams/29-privacy-identity-separation.mmd",
+        "docs/diagrams/30-github-pages-deployment.mmd",
+        "docs/diagrams/31-ui-access-gate-flow.mmd",
+        "docs/diagrams/32-legacy-link-migration.mmd",
+        "docs/diagrams/33-external-api-failure-fallback.mmd",
+        "docs/diagrams/34-project-detail-flow.mmd",
+        "docs/diagrams/35-agora-component-flow.mmd",
+        "docs/diagrams/36-master-relationship-map.mmd",
+        "docs/diagrams/README.md",
+        "docs/validation/architecture-conflicts.md",
+        "docs/validation/diagram-audit.md",
+        "docs/validation/integration-audit.md",
+        "docs/validation/legacy-link-inventory.json",
+        "docs/validation/performance-plan.md",
+        "docs/validation/repository-audit.md",
+        "docs/validation/security-privacy-audit.md",
+        "docs/validation/traceability-matrix.md",
+        "images/social/svetke-main-loop.gif",
+        "images/social/svetke-profile-icon.webp",
+        "images/social/visuals/eye-closeup.webp",
+        "images/social/visuals/eye-sketch.webp",
+        "images/social/visuals/portrait.webp",
+        "images/social/visuals/profile-side.webp",
+        "images/social/visuals/silhouette.webp",
+        "scripts/preview_server.py",
+        "scripts/v2/access-router.mjs",
+        "scripts/v2/app.mjs",
+        "scripts/v2/challenge-manager.mjs",
+        "scripts/v2/content-resolver.mjs",
+        "scripts/v2/data.mjs",
+        "scripts/v2/integrations/github-public.mjs",
+        "scripts/v2/integrations/lanyard.mjs",
+        "scripts/v2/motion-manager.mjs",
+        "scripts/v2/navigation-resolver.mjs",
+        "scripts/v2/performance-manager.mjs",
+        "scripts/v2/permission-engine.mjs",
+        "scripts/v2/unlock-store.mjs",
+        "tests/architecture.test.mjs",
+        "assistant_context.json"
+      ],
+      "description": "Implementa arquitetura estática V2, políticas de audiência, mídia social, integrações com fallback, auditorias e 36 diagramas.",
+      "agent": "Codex"
+    },
+    {
+      "date": "2026-10-01T22:22:37.275Z",
+      "files_changed": [
+        "README.md",
+        "assistant_context.json",
+        "index.html",
+        "privacy.html",
+        "css/v2.css",
+        "docs/00-source-of-truth/00-contexto-geral.txt",
+        "docs/00-source-of-truth/01-access-router.txt",
+        "docs/00-source-of-truth/02-permissoes.txt",
+        "docs/00-source-of-truth/03-challenges.txt",
+        "docs/00-source-of-truth/04-navegacao.txt",
+        "docs/00-source-of-truth/05-conteudo.txt",
+        "docs/00-source-of-truth/06-motion-system.txt",
+        "docs/00-source-of-truth/07-performance-manager.txt",
+        "docs/00-source-of-truth/08-seguranca-privacidade.txt",
+        "docs/00-source-of-truth/09-integracoes.txt",
+        "docs/00-source-of-truth/10-links-legados.txt",
+        "docs/00-source-of-truth/README.md",
+        "docs/architecture/diagram-index.md",
+        "docs/architecture/implementation-plan.md",
+        "docs/architecture/migration-plan.md",
+        "docs/architecture/proposed-final-structure.md",
+        "docs/diagrams/01-master-architecture.mmd",
+        "docs/diagrams/02-audience-context.mmd",
+        "docs/diagrams/03-entry-source-group.mmd",
+        "docs/diagrams/04-access-router.mmd",
+        "docs/diagrams/05-permission-matrix.mmd",
+        "docs/diagrams/06-personal-use-cases.mmd",
+        "docs/diagrams/07-instagram-hybrid-use-cases.mmd",
+        "docs/diagrams/08-professional-use-cases.mmd",
+        "docs/diagrams/09-challenge-use-cases.mmd",
+        "docs/diagrams/10-challenge-sequence.mmd",
+        "docs/diagrams/11-entry-sequence.mmd",
+        "docs/diagrams/12-unlock-state-machine.mmd",
+        "docs/diagrams/13-navigation-resolver.mmd",
+        "docs/diagrams/14-content-resolver.mmd",
+        "docs/diagrams/15-component-architecture.mmd",
+        "docs/diagrams/16-frontend-module-architecture.mmd",
+        "docs/diagrams/17-content-data-model.mmd",
+        "docs/diagrams/18-project-model.mmd",
+        "docs/diagrams/19-link-model.mmd",
+        "docs/diagrams/20-integration-architecture.mmd",
+        "docs/diagrams/21-lanyard-discord-spotify-flow.mmd",
+        "docs/diagrams/22-github-integration-flow.mmd",
+        "docs/diagrams/23-counter-integration-flow.mmd",
+        "docs/diagrams/24-motion-system.mmd",
+        "docs/diagrams/25-performance-manager.mmd",
+        "docs/diagrams/26-performance-degradation-state.mmd",
+        "docs/diagrams/27-responsive-strategy.mmd",
+        "docs/diagrams/28-security-boundary.mmd",
+        "docs/diagrams/29-privacy-identity-separation.mmd",
+        "docs/diagrams/30-github-pages-deployment.mmd",
+        "docs/diagrams/31-ui-access-gate-flow.mmd",
+        "docs/diagrams/32-legacy-link-migration.mmd",
+        "docs/diagrams/33-external-api-failure-fallback.mmd",
+        "docs/diagrams/34-project-detail-flow.mmd",
+        "docs/diagrams/35-agora-component-flow.mmd",
+        "docs/diagrams/36-master-relationship-map.mmd",
+        "docs/diagrams/README.md",
+        "docs/validation/architecture-conflicts.md",
+        "docs/validation/diagram-audit.md",
+        "docs/validation/integration-audit.md",
+        "docs/validation/legacy-link-inventory.json",
+        "docs/validation/performance-plan.md",
+        "docs/validation/repository-audit.md",
+        "docs/validation/security-privacy-audit.md",
+        "docs/validation/traceability-matrix.md",
+        "images/social/svetke-main-loop.gif",
+        "images/social/svetke-profile-icon.webp",
+        "images/social/visuals/eye-closeup.webp",
+        "images/social/visuals/eye-sketch.webp",
+        "images/social/visuals/portrait.webp",
+        "images/social/visuals/profile-side.webp",
+        "images/social/visuals/silhouette.webp",
+        "scripts/preview_server.py",
+        "scripts/v2/access-router.mjs",
+        "scripts/v2/app.mjs",
+        "scripts/v2/challenge-manager.mjs",
+        "scripts/v2/content-resolver.mjs",
+        "scripts/v2/data.mjs",
+        "scripts/v2/integrations/github-public.mjs",
+        "scripts/v2/integrations/lanyard.mjs",
+        "scripts/v2/motion-manager.mjs",
+        "scripts/v2/navigation-resolver.mjs",
+        "scripts/v2/performance-manager.mjs",
+        "scripts/v2/permission-engine.mjs",
+        "scripts/v2/unlock-store.mjs",
+        "tests/architecture.test.mjs"
+      ],
+      "description": "Segunda passada final local: correções de UI, bio/cache, gate fail-closed, conteúdo visitante, documentação e auditoria; 23/23 testes; sem publicação.",
+      "agent": "Codex"
     }
   ],
-  "conversation_summary": "Conversation summary and ordered change log:\n1. Initial requests: integrate social links and create styled placeholders for missing links; major aesthetic redesign requested; blood-red/black theme desired; light theme readability improvements requested; theme switcher behavior and visuals iteratively refined; accessibility toggle added then removed per user instruction; grouping of links into portfolio and contact stacks requested; sorting planned.\n\n2. Key Implementations (chronological):\n- Added social links and disabled placeholders using `button--disabled` + `aria-disabled` attributes.\n- Implemented 3-theme system (`theme-blood`, `theme-dark`, `theme-light`) via CSS variables and `html` class toggles; added localStorage persistence.\n- Applied glassmorphism container, gradients, animated glows, avatar effects, and premium animations for title and buttons.\n- Theme switcher created and iteratively improved: emoji -> SVG icons, auto-collapse behavior, replaced hover-open with click-only, hamburger toggle, removed small indicator dot, enforced ARIA handling and keyboard navigation.\n- Brand-based button coloring implemented via `css/brands.css` variables (`--button-background`, `--button-text`, `--button-border`) with fallbacks used in `css/style.css`.\n- Accessibility features (skip link and a11y toggle) were added and later removed per user request.\n- Darkened and intensified the blood-red palette, tuned light theme contrast and icon visibility (drop-shadows), and fixed collapsed switcher sizing to be an exact circle (48×48) with GPU rendering hints to avoid subpixel flattening.\n- Grouped links into `#portfolio-links` and `#contact-links` containers in `index.html` to prepare for sorting.\n- Added client-side sorting script to `index.html` that alphabetizes active links first, then inactive links, using `Intl.Collator` and rebuilding the container.\n\n3. Files touched (high-level):\n- `index.html`: added/updated theme switcher markup, click-only toggle behavior, grouped link containers, inserted sorting JS.\n- `css/style.css`: theme variable tuning, glassmorphism, animations, collapsed switcher sizing and rendering hints, light theme contrast fixes.\n- `css/brands.css`: brand color variables used by buttons.\n- `assistant_context.json`: updated modification_log entries and appended this conversation summary and the sorting entry.\n\n4. Pending/Completed items captured in the conversation and reflected in this file:\n- Portfolio/contact grouping: completed.\n- Sorting script: completed and injected into `index.html`.\n- Update of `assistant_context.json`: this update (appended summary and log).\n\n5. Notes for future work:\n- If the collapsed switcher still displays visual flattening on some displays, consider hiding other top-right fixed elements or further forcing even-pixel dimensions and removing transform hacks from parent elements.\n- The separator inserted between active and inactive links is a small `div.link-separator` with height `0.5rem`; CSS styling can be added in `css/style.css` for visual preference.\n",
+  "conversation_summary": "Estado atual: SVETKESEVEN V2 é uma experiência estática com fontes DIRECT/DISCORD/TIKTOK sob PERSONAL, Instagram HYBRID e PROFESSIONAL separado. Policies e challenges estão centralizados. A segunda auditoria local encontrou e corrigiu texto técnico/placeholder, descrição de projeto ausente, bio cacheada com separador final e estado de gate. 36 Mermaid foram revisados, 30 anchors legados classificados, 23 testes aprovados. Lanyard/Spotify, YouTube API e Counter permanecem inativos por falta de configuração; nenhuma alteração remota foi feita. Para detalhes atuais consulte current_v2_audit e docs/validation.",
   "full_conversation_log": {
     "date_collected": "2025-12-02T12:00:00Z",
     "entries": [
@@ -255,6 +413,89 @@
   "assistant_instructions": "Assistant MUST read this file before making changes. When applying a change, append an entry to modification_log with {date, files_changed, short_description, agent}. The provided script 'scripts/update_assistant_context.py' can help update the log.",
   "update_script": "scripts/update_assistant_context.py",
   "final_conversation_summary_v2": {
+    "date": "2026-10-01T22:22:37.275Z",
+    "status": "CURRENT_LOCAL_SECOND_PASS",
+    "authoritative_sources": [
+      "docs/00-source-of-truth/",
+      "scripts/v2/data.mjs",
+      "docs/validation/"
+    ],
+    "policies": {
+      "PERSONAL": "Discord, TikTok e DIRECT; GitHub LOCK, LinkedIn/Curriculum HIDDEN, Games/Discord OPEN.",
+      "HYBRID": "Instagram; LinkedIn/Projects/Games OPEN, GitHub/Discord LOCK, Curriculum HIDDEN.",
+      "PROFESSIONAL": "GitHub/LinkedIn/Curriculum/Projects OPEN; Games, Discord e redes pessoais HIDDEN."
+    },
+    "challenges": "Dois desafios permanecem sem verifier. Respostas e digest não estão em plaintext; UI desativa resposta/envio até salt e digest existirem. Grants são específicos por recurso.",
+    "legacy_links": "30 anchors: 9 VALID_URL, 21 PLACEHOLDER; 1 URL runtime-validada, 8 NOT_RUNTIME_VALIDATED, 0 declaradas BROKEN.",
+    "diagrams": "36 Mermaid examinados individualmente; syntax review manual, sem Mermaid renderer.",
+    "local_visual": "Preview inspecionado em 360, 390, 768, 1280 e 1440 px; veja docs/validation/performance-plan.md para limites.",
+    "integrations": "GitHub público com timeout/cache/fallback. Lanyard/Spotify bloqueado sem Discord ID consentido. YouTube API e Counter desativados sem configuração. Instagram/Discord URLs ausentes não são inventadas.",
+    "validation": "node tests/architecture.test.mjs: 23/23; node --check em scripts/v2/*.js|*.mjs; git diff --check passou.",
+    "publication": "Somente local. Sem commit, push, PR, publicação ou alteração remota nesta auditoria.",
+    "visual_fixes": [
+      "Bio GitHub e cache normalizados para remover separador final.",
+      "Descrição ausente de projeto omitida.",
+      "Texto técnico removido dos estados de visitante.",
+      "Gate fail-closed desativa formulário sem verifier.",
+      "Versão do import do app incrementada para invalidar módulo local anterior."
+    ]
+  },
+  "legacy_v1_project_name": "littlelink",
+  "legacy_v1_important_files": {
+    "index": "index.html — main page with social buttons and content",
+    "styles": "css/style.css — main styles",
+    "brands": "css/brands.css — brand icons/styles",
+    "images": "images/ — avatars and icons",
+    "privacy": "privacy.html — privacy note",
+    "readme": "README.md — project README"
+  },
+  "legacy_v1_conventions": {
+    "html_encoding": "utf-8",
+    "link_target": "external links use target=\"_blank\" and rel=\"noopener\"",
+    "disabled_links": "Use class 'button--disabled' and aria-disabled='true' for placeholders",
+    "css_location": "css/style.css and css/brands.css",
+    "avoid_changes": "Avoid reformatting unrelated files; keep diffs minimal"
+  },
+  "legacy_v1_link_mappings": {
+    "twitch": {
+      "selector": ".button-twitch",
+      "href": "https://www.twitch.tv/bnadarlinglv"
+    },
+    "tiktok": {
+      "selector": ".button-tiktok",
+      "href": "https://www.tiktok.com/@s77_cy"
+    },
+    "steam": {
+      "selector": ".button-steam-alt",
+      "href": "https://steamcommunity.com/profiles/76561199849309966"
+    },
+    "spotify": {
+      "selector": ".button-spotify-alt",
+      "href": "https://open.spotify.com/user/31cmfte4hzafqchjxmwl5wey7qci"
+    },
+    "pinterest": {
+      "selector": ".button-pinterest",
+      "href": "https://br.pinterest.com/crisfbueno10/"
+    },
+    "youtube": {
+      "selector": ".button-yt-alt",
+      "href": "https://www.youtube.com/channel/UCpkDV3Pao95tLkC-TZ9Q2-w"
+    },
+    "whatsapp": {
+      "selector": ".button-whatsapp",
+      "href": "https://wa.me/5517996543360"
+    },
+    "github": {
+      "selector": ".button-github",
+      "href": "https://github.com/CristianoRFB"
+    },
+    "myanimelist": {
+      "selector": ".button-myanimelist",
+      "href": "https://myanimelist.net/profile/svetke"
+    }
+  },
+  "legacy_v1_conversation_summary": "Conversation summary and ordered change log:\n1. Initial requests: integrate social links and create styled placeholders for missing links; major aesthetic redesign requested; blood-red/black theme desired; light theme readability improvements requested; theme switcher behavior and visuals iteratively refined; accessibility toggle added then removed per user instruction; grouping of links into portfolio and contact stacks requested; sorting planned.\n\n2. Key Implementations (chronological):\n- Added social links and disabled placeholders using `button--disabled` + `aria-disabled` attributes.\n- Implemented 3-theme system (`theme-blood`, `theme-dark`, `theme-light`) via CSS variables and `html` class toggles; added localStorage persistence.\n- Applied glassmorphism container, gradients, animated glows, avatar effects, and premium animations for title and buttons.\n- Theme switcher created and iteratively improved: emoji -> SVG icons, auto-collapse behavior, replaced hover-open with click-only, hamburger toggle, removed small indicator dot, enforced ARIA handling and keyboard navigation.\n- Brand-based button coloring implemented via `css/brands.css` variables (`--button-background`, `--button-text`, `--button-border`) with fallbacks used in `css/style.css`.\n- Accessibility features (skip link and a11y toggle) were added and later removed per user request.\n- Darkened and intensified the blood-red palette, tuned light theme contrast and icon visibility (drop-shadows), and fixed collapsed switcher sizing to be an exact circle (48×48) with GPU rendering hints to avoid subpixel flattening.\n- Grouped links into `#portfolio-links` and `#contact-links` containers in `index.html` to prepare for sorting.\n- Added client-side sorting script to `index.html` that alphabetizes active links first, then inactive links, using `Intl.Collator` and rebuilding the container.\n\n3. Files touched (high-level):\n- `index.html`: added/updated theme switcher markup, click-only toggle behavior, grouped link containers, inserted sorting JS.\n- `css/style.css`: theme variable tuning, glassmorphism, animations, collapsed switcher sizing and rendering hints, light theme contrast fixes.\n- `css/brands.css`: brand color variables used by buttons.\n- `assistant_context.json`: updated modification_log entries and appended this conversation summary and the sorting entry.\n\n4. Pending/Completed items captured in the conversation and reflected in this file:\n- Portfolio/contact grouping: completed.\n- Sorting script: completed and injected into `index.html`.\n- Update of `assistant_context.json`: this update (appended summary and log).\n\n5. Notes for future work:\n- If the collapsed switcher still displays visual flattening on some displays, consider hiding other top-right fixed elements or further forcing even-pixel dimensions and removing transform hacks from parent elements.\n- The separator inserted between active and inactive links is a small `div.link-separator` with height `0.5rem`; CSS styling can be added in `css/style.css` for visual preference.\n",
+  "legacy_v1_final_conversation_summary_v2": {
     "date": "2025-12-02T15:00:00Z",
     "session_overview": "Complete overhaul and enhancement of littlelink profile page. User requested social link integration, major aesthetic redesign, custom blood-red/black theme, light theme readability improvements, advanced animations, banner imagery, and various UI/UX refinements.",
     "all_user_requests_chronological": [
@@ -369,5 +610,33 @@
       "banner_blending": "Uses mix-blend-mode (overlay default, screen for light theme), CSS mask-image with linear-gradient for fade effect, ::after pseudo-element for additional overlay",
       "light_theme_fixes": "Override background-image: none on .button to remove brand dark gradients; force background: linear-gradient(...); ::before pseudo-element adds 8px brand dot via --button-background variable"
     }
+  },
+  "current_v2_audit": {
+    "date": "2026-10-01T22:22:37.275Z",
+    "status": "CURRENT_LOCAL_SECOND_PASS",
+    "authoritative_sources": [
+      "docs/00-source-of-truth/",
+      "scripts/v2/data.mjs",
+      "docs/validation/"
+    ],
+    "policies": {
+      "PERSONAL": "Discord, TikTok e DIRECT; GitHub LOCK, LinkedIn/Curriculum HIDDEN, Games/Discord OPEN.",
+      "HYBRID": "Instagram; LinkedIn/Projects/Games OPEN, GitHub/Discord LOCK, Curriculum HIDDEN.",
+      "PROFESSIONAL": "GitHub/LinkedIn/Curriculum/Projects OPEN; Games, Discord e redes pessoais HIDDEN."
+    },
+    "challenges": "Dois desafios permanecem sem verifier. Respostas e digest não estão em plaintext; UI desativa resposta/envio até salt e digest existirem. Grants são específicos por recurso.",
+    "legacy_links": "30 anchors: 9 VALID_URL, 21 PLACEHOLDER; 1 URL runtime-validada, 8 NOT_RUNTIME_VALIDATED, 0 declaradas BROKEN.",
+    "diagrams": "36 Mermaid examinados individualmente; syntax review manual, sem Mermaid renderer.",
+    "local_visual": "Preview inspecionado em 360, 390, 768, 1280 e 1440 px; veja docs/validation/performance-plan.md para limites.",
+    "integrations": "GitHub público com timeout/cache/fallback. Lanyard/Spotify bloqueado sem Discord ID consentido. YouTube API e Counter desativados sem configuração. Instagram/Discord URLs ausentes não são inventadas.",
+    "validation": "node tests/architecture.test.mjs: 23/23; node --check em scripts/v2/*.js|*.mjs; git diff --check passou.",
+    "publication": "Somente local. Sem commit, push, PR, publicação ou alteração remota nesta auditoria.",
+    "visual_fixes": [
+      "Bio GitHub e cache normalizados para remover separador final.",
+      "Descrição ausente de projeto omitida.",
+      "Texto técnico removido dos estados de visitante.",
+      "Gate fail-closed desativa formulário sem verifier.",
+      "Versão do import do app incrementada para invalidar módulo local anterior."
+    ]
   }
 }

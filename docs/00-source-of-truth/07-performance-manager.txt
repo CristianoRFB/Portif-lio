@@ -1,0 +1,5 @@
+PERFORMANCE MANAGER
+
+Static-first e primeiro render sem APIs. Perfil LOW para largura estreita, toque, poucos núcleos/memória ou reduced-motion; MEDIUM para aparelhos médios; HIGH apenas em ambiente largo e capaz. Monitor de frames pode degradar HIGH→MEDIUM→LOW, nunca elevar consumo.
+
+Usar assets locais, carregamento lazy em mídia abaixo da dobra, timeout/AbortController em API, cache curto de conteúdo público e fallback local. Não há telemetria de desempenho enviada ao servidor.

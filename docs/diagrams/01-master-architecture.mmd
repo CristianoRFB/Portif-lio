@@ -1,0 +1,7 @@
+flowchart TD
+  EntrySource --> AccessRouter --> AudiencePolicy --> PermissionEngine
+  AudiencePolicy --> ContentResolver --> UI
+  AudiencePolicy --> NavigationResolver --> UI
+  AudiencePolicy --> Theme
+  AudiencePolicy --> MotionProfile --> MotionManager --> PerformanceManager
+  UI --> OptionalIntegrations

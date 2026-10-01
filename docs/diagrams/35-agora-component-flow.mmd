@@ -1,0 +1,7 @@
+flowchart TD
+  SocialHome --> LanyardIntegrationEnabled
+  LanyardIntegrationEnabled -->|no ID or disabled| SpotifyUnavailableFallback
+  LanyardIntegrationEnabled -->|enabled| TimedActivityRequest --> SpotifyActive
+  SpotifyActive -->|yes| TrackAndRealAlbumArt
+  SpotifyActive -->|no or request failure| SpotifyUnavailableFallback
+  ProfessionalHome --> NoNowPlayingCardOrGitHubActivity

@@ -1,0 +1,7 @@
+LINKS LEGADOS
+
+Auditoria do index.html anterior: 30 âncoras, 9 com destino HTTPS e 21 placeholders #. Os 9 destinos cadastrados continuam preservados; isso valida existência/configuração do href, não disponibilidade HTTP atual. Nenhum placeholder do HTML antigo é convertido em link ativo.
+
+Reconciliação com arquivos relacionados: `assistant_context.json` contém um link de canal do YouTube fora dos 30 anchors e um mapeamento histórico de TikTok diferente do href atual do HTML. O canal do YouTube foi preservado como link adicional; a URL alternativa do TikTok permanece anotada como conflito e não substitui nem duplica a entrada atual sem confirmação. O perfil GitHub público contém um link de LinkedIn que foi cadastrado sem parâmetros de rastreamento. Ver `docs/validation/legacy-link-inventory.json`.
+
+Além dos recursos ativos, placeholders antigos incluem portfólio/Drive de dublagem, LittleLink, Dev.to, Discord, Google Play, Instagram, LinkedIn, OnlyFans, Reddit, Snapchat, Telegram, Threads, X, YouTube Music, código, homelab, e-mail repetido (2), homepage e contato. Ver o inventário JSON para linha a linha.

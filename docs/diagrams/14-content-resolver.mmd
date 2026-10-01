@@ -1,0 +1,9 @@
+flowchart TD
+  Audience --> VariantCheck
+  VariantCheck -->|PERSONAL| PersonalIdentityAndMedia
+  VariantCheck -->|HYBRID| HybridCopy
+  VariantCheck -->|PROFESSIONAL| PublicGitHubFields
+  PublicGitHubFields --> APIResult -->|failure| StaticFallback
+  PersonalIdentityAndMedia --> EscapedUI
+  HybridCopy --> EscapedUI
+  StaticFallback --> EscapedUI

@@ -1,0 +1,11 @@
+sequenceDiagram
+  actor Visitor
+  participant Browser
+  participant Router
+  participant Policy
+  participant UI
+  Visitor->>Browser: Open hash entry
+  Browser->>Router: Resolve source and page
+  Router->>Policy: Get audience context
+  Policy-->>Router: Rules and allowed pages
+  Router->>UI: Render permitted view

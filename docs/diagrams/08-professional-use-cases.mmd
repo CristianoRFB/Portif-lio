@@ -1,0 +1,8 @@
+flowchart TD
+  ProfessionalVisitor --> ProfessionalHome --> PublicGitHubProfile
+  ProfessionalHome --> ProjectsOpen
+  ProfessionalHome --> LinkedInOpenIfConfigured
+  ProfessionalHome --> CurriculumPageOpen --> GitHubBackedSummary
+  GitHubBackedSummary --> PublicBioAndProjects
+  GitHubBackedSummary --> NoInventedPDF
+  ProfessionalHome -. hidden .-> PersonalMediaAndGames

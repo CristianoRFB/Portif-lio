@@ -1,0 +1,8 @@
+flowchart TD
+  ViewportWidth --> NarrowBreakpoint
+  NarrowBreakpoint -->|at or below 600px| SingleColumnCardsAndWrappedNavigation
+  NarrowBreakpoint -->|above 600px| MultiColumnCardsAndGallery
+  SingleColumnAndCompactNavigation --> LargeTouchTargets
+  MultiColumnCardsAndGallery --> KeyboardFocusVisible
+  LargeTouchTargets --> SameContentAndPolicy
+  KeyboardFocusVisible --> SameContentAndPolicy

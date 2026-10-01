@@ -1,0 +1,6 @@
+NAVEGAÇÃO
+
+PERSONAL e HYBRID: Início, Sobre, Projetos, Jogos e Links.
+PROFESSIONAL: Início, Sobre, Projetos, Competências, Currículo e Contato.
+
+Navigation Resolver deriva itens da policy. Páginas não autorizadas e detalhes de projeto com slug inexistente retornam à Home. O detalhe público de projeto permanece OPEN, enquanto a ação de abrir um repositório GitHub respeita separadamente a regra LOCK na audiência pessoal/híbrida.

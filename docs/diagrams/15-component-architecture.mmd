@@ -1,0 +1,9 @@
+flowchart TD
+  AppShell --> CoreContext
+  CoreContext --> Router
+  CoreContext --> PermissionEngine
+  CoreContext --> ContentResolver
+  CoreContext --> NavigationResolver
+  AppShell --> UI --> ChallengeDialog
+  UI --> MotionManager --> PerformanceManager
+  UI --> Integrations

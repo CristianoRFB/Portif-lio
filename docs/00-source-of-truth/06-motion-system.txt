@@ -1,0 +1,5 @@
+MOTION SYSTEM
+
+Perfis derivados da audiência e ambiente: PERSONAL HIGH como intenção, HYBRID MEDIUM, PROFESSIONAL MEDIUM; dispositivo/reduced-motion pode reduzir a qualidade efetiva a LOW. Motion não pode alterar conteúdo ou permissão.
+
+Movimento decorativo é CSS e pode degradar. GIF principal aparece em social quando movimento é permitido e é substituído pelo ícone se prefers-reduced-motion: reduce. Focus, teclado, conteúdo principal e navegação não dependem de animação.

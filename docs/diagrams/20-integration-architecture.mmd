@@ -1,0 +1,5 @@
+flowchart TD
+  StaticFirstRender --> ProfessionalPolicy --> GitHubPublicAPI --> TimeoutAndCache --> StaticFallback
+  StaticFirstRender --> PersonalOrHybridPolicy --> LanyardOptional --> NoIDGuard --> UnavailableFallback
+  NoPrivateToken -. rule .-> GitHubPublicAPI
+  NoPrivateToken -. rule .-> LanyardOptional

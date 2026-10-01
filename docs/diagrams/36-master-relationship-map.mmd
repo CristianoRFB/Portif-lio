@@ -1,0 +1,8 @@
+flowchart TD
+  SourceOfTruth --> Policies --> RouterAndNavigation
+  Policies --> ContentResolver --> UI
+  RouterAndNavigation --> UI
+  Policies --> ChallengeScopeAndSessionGrant
+  UI --> MotionAndPerformance
+  UI --> OptionalIntegrations
+  SourceOfTruth --> DiagramsTestsAndTraceability --> AuditAndDeployGate

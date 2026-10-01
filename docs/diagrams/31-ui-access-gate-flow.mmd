@@ -1,0 +1,12 @@
+flowchart TD
+  ClickResource --> CheckAudienceRule --> IsHidden
+  IsHidden -->|yes| NoCardNoDialog
+  IsHidden -->|no| IsLocked
+  IsLocked -->|no| HasSafeConfiguredURL
+  HasSafeConfiguredURL -->|yes| OpenURL
+  HasSafeConfiguredURL -->|no| OmitResourceCard
+  IsLocked -->|yes| ChallengeDialog --> VerifierReady
+  VerifierReady -->|no| DisabledAnswerControls --> RemainsLocked
+  VerifierReady -->|yes| ScopedValidation
+  ScopedValidation -->|match and exact scope| ExactResourceGrant --> HasSafeConfiguredURL
+  ScopedValidation -->|mismatch, error or wrong scope| RemainsLocked

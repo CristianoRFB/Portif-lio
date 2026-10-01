@@ -1,0 +1,7 @@
+flowchart TD
+  SelectLockedResource --> CheckAudienceAndScope --> Challenge
+  Challenge --> ConfiguredVerifierForOneResource
+  ConfiguredVerifierForOneResource -->|no| FailClosed
+  ConfiguredVerifierForOneResource -->|yes| NormalizeAndHash --> CompareDigest
+  CompareDigest -->|match| GrantExactResource
+  CompareDigest -->|mismatch| FailClosed

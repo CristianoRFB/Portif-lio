@@ -1,0 +1,11 @@
+SVETKESEVEN V2 — CONTEXTO GERAL
+
+Um único site estático, publicado pela raiz da branch main no GitHub Pages. A arquitetura atual é HTML, CSS e JavaScript ES modules, sem etapa de build e sem backend. Não migrar para framework sem evidência de necessidade.
+
+Entradas: DIRECT, DISCORD e TIKTOK usam PERSONAL; INSTAGRAM usa HYBRID; PROFESSIONAL usa PROFESSIONAL. É uma aplicação com políticas centrais, não cinco sites.
+
+Invariantes: OPEN, LOCK e HIDDEN são estados diferentes; integrações enriquecem e não bloqueiam o primeiro render; nenhum segredo privado no frontend; manter identidade pessoal fora do contexto profissional; manter links antigos com destino conhecido; desafio casual no cliente não é autenticação forte; reduzir movimento quando o usuário prefere movimento reduzido.
+
+Assets pessoais enviados pelo usuário: ícone WebP e GIF principal em módulos sociais; cinco imagens WebP em galerias pessoais/híbridas. O contexto Professional usa a foto pública de perfil do GitHub autorizada pelo usuário.
+
+Limitações confirmadas: 21 links antigos sem destino; Instagram e Discord sem URL cadastrada; LinkedIn recuperado do link público do perfil GitHub, com HTTP não validado pelo ambiente; PDF de currículo não fornecido; respostas/verificadores dos desafios ausentes; ID Lanyard/Discord ausente. Ver docs/validation/architecture-conflicts.md e `docs/validation/legacy-link-inventory.json`.

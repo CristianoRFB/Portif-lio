@@ -1,462 +1,75 @@
-<!DOCTYPE html>
-
-<!--
-  Advanced Theme System:
-  - theme-blood: Blood red & black with neon effects (default)
-  - theme-light: Pure white minimalist
-  - theme-dark: Deep black with blue accents
--->
-
-<html class="theme-blood" lang="en" data-theme="blood">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Page Title - Change this to your name/brand (50-60 characters recommended) -->
-  <title>SvekteSeven</title>
-  <link rel="icon" type="image/x-icon"
-    href="https://preview.redd.it/5qy0rty0gjy91.png?width=640&crop=smart&auto=webp&s=adc24f5de2ac036321d641095619bf9ad56200b9">
-  <!-- Restored previous favicon -->
-
-  <!-- Meta Description - Write a description (150-160 characters recommended) -->
-  <meta name="description" content="Replace this with your own, this appears in search results and when sharing.">
-
-  <!-- Keywords -->
-  <meta name="keywords" content="your name, industry, and specialties">
-
-  <!-- Canonical URL - Helps prevent duplicate content issues -->
-  <meta rel="canonical" href="https://yourwebsite.com">
-
-  <!-- Author Information -->
-  <meta name="author" content="Your Name">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/brands.css">
-
-  <!-- Google Fonts: Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-
-  <!-- LittleLink Extended Stylesheet (Optional) -->
-  <!-- <link rel="stylesheet" href="css/brands-extended.css"> -->
-  <!-- Learn more at https://github.com/sethcottle/littlelink-extended.
-         Remove comments if you've added LittleLink Extended dependencies -->
-
-</head>
-
-<body>
-  <!-- Custom Cursor -->
-  <div class="cursor-dot" data-cursor-dot></div>
-  <div class="cursor-outline" data-cursor-outline></div>
-
-  <!-- Loader -->
-  <div class="loader">
-    <div class="loader-spinner"></div>
-  </div>
-
-  <!-- Share Button -->
-  <button class="share-btn" aria-label="Share Profile" title="Share Profile">
-    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
-      stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="18" cy="5" r="3"></circle>
-      <circle cx="6" cy="12" r="3"></circle>
-      <circle cx="18" cy="19" r="3"></circle>
-      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-    </svg>
-  </button>
-
-  <!-- Advanced Theme Switcher with Auto-Collapse -->
-  <div class="theme-switcher">
-    <button class="theme-btn" data-theme="blood" aria-label="Blood Red & Black Theme" title="Blood Red & Black">
-      <svg viewBox="0 0 24 24">
-        <path
-          d="M12 2c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10m0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8m.5-13h-1v6l5.2 3.2.7-1.1-4.9-2.9v-5.2z" />
-      </svg>
-    </button>
-    <button class="theme-btn" data-theme="dark" aria-label="Dark Theme" title="Dark">
-      <svg viewBox="0 0 24 24">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
-    </button>
-    <button class="theme-btn" data-theme="light" aria-label="Light Theme" title="Light">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="5" />
-        <line x1="12" y1="1" x2="12" y2="3" />
-        <line x1="12" y1="21" x2="12" y2="23" />
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-        <line x1="1" y1="12" x2="3" y2="12" />
-        <line x1="21" y1="12" x2="23" y2="12" />
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-      </svg>
-    </button>
-    <button class="theme-btn toggle-btn" aria-label="Toggle Theme Switcher" aria-expanded="false">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round" fill="none" />
-      </svg>
-    </button>
-  </div>
-
-
-  <div class="container">
-    <div class="column">
-
-      <div class="profile-section-wrapper">
-        <div class="profile-cover"
-          style="background-image: url('https://wallpapers-clan.com/wp-content/uploads/2024/04/dark-anime-girl-with-red-eyes-desktop-wallpaper-preview.jpg');">
+<!doctype html>
+<html lang="pt-BR" data-theme="blood">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0d">
+    <meta name="description" content="SvekteSeven — portfólio, projetos e presença digital em contextos pessoal, híbrido e profissional.">
+    <meta property="og:title" content="SvekteSeven">
+    <meta property="og:description" content="Um portfólio, vários contextos. Projetos públicos e presença digital.">
+    <link rel="canonical" href="https://svetkeseven.github.io/">
+    <link rel="icon" type="image/svg+xml" href="images/icons/generic-website.svg">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <title data-page-title>SvekteSeven</title>
+    <script>
+      window.setTimeout(() => {
+        const loading = document.querySelector("[data-app-loading]");
+        if (!loading) return;
+        loading.outerHTML = '<section class="runtime-error" role="alert"><h1>Conteúdo temporariamente indisponível</h1><p>Atualize a página para tentar novamente.</p></section>';
+        const navLoading = document.querySelector("[data-shell-nav-loading]");
+        if (navLoading) {
+          navLoading.textContent = "Navegação indisponível";
+          navLoading.setAttribute("role", "alert");
+        }
+      }, 8000);
+    </script>
+    <script type="module">
+      import("./scripts/v2/app.mjs?v=9").catch(() => {
+        const loading = document.querySelector("[data-app-loading]");
+        if (loading) {
+          loading.outerHTML = '<section class="runtime-error" role="alert"><h1>Conteúdo temporariamente indisponível</h1><p>Atualize a página para tentar novamente.</p></section>';
+        }
+        const navLoading = document.querySelector("[data-shell-nav-loading]");
+        if (navLoading) {
+          navLoading.textContent = "Navegação indisponível";
+          navLoading.setAttribute("role", "alert");
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="SvekteSeven — início">
+          <span>SVETKE<span class="brand-accent">SEVEN</span></span>
+        </a>
+        <div class="header-tools">
+          <div data-theme-control></div>
+          <button class="share-button" type="button" data-share-profile aria-label="Compartilhar esta página">Compartilhar</button>
         </div>
-        <div class="thought-bubble">Que cansaço.</div>
-        <!-- Avatar - Choose rounding style -->
-        <img class="avatar avatar--rounded"
-          src="https://i.pinimg.com/736x/a7/38/c3/a738c35a280160410ee4836e8a969aa8.jpg" alt="LittleLink" loading="lazy">
-      </div>
+      </header>
+      <nav class="primary-nav" aria-label="Navegação principal"><p class="runtime-loading" data-shell-nav-loading role="status">Carregando navegação…</p><ul data-nav-list hidden></ul></nav>
+      <main id="main-content" data-app-main tabindex="-1" aria-live="polite" aria-atomic="true"><p class="runtime-loading" data-app-loading role="status">Carregando conteúdo…</p></main>
+      <footer class="site-footer" data-app-footer></footer>
+    </div>
+    <p class="sr-only" data-live-status role="status" aria-live="polite"></p>
 
-      <!-- Name/Brand with Glitch Effect -->
-      <div class="profile-header">
-        <p class="profile-subtitle">PORTFÓLIO DE DUBLAGEM</p>
-        <p class="profile-bio">
-          Olá, você pode me chamar de Sete, se estiver aqui por curiosidade, isso é um LinkTree desenvolvido por mim
-          para facilitar , para facilitar pessoas encontrarem formas de me contatar, e meus portifólios de dublagem,
-          para ambos os casos, meus portifólios estão abaixo juntamente com minha formas de contato, para meu
-          repositório de códigos, por favor acesse meu GitHub.
-          <br><br>
-          Agradeço pela atenção.
-        </p>
-      </div>
-
-      <!-- Portfolio Section -->
-      <!-- <p style="font-weight: 600; color: var(--accent-color);">Portfólio:</p> -->
-      <div id="portfolio-links" class="button-stack" role="navigation">
-        <!-- YouTube Music -->
-        <a class="button button-yt button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Portifólio de Dublagens</span><img class="icon" aria-hidden="true"
-            src="images/icons/youtube-music.svg" alt="YouTube Logo" loading="lazy"></a>
-
-        <!-- Google Drive -->
-        <a class="button button-google-black button--disabled" href="#" aria-disabled="true" target="_blank"
-          rel="noopener" role="button"><span>Dublagens (Drive Direto)</span><img class="icon" aria-hidden="true"
-            src="images/icons/google-drive.svg" alt="Google Drive Logo" loading="lazy"></a>
-      </div>
-
-      <!-- Contact Section -->
-      <!-- <p style="font-weight: 600; color: var(--accent-color);">Links para contato abaixo:</p> -->
-      <div id="contact-links" class="button-stack" role="navigation">
-
-        <!-- Default LittleLink -->
-        <a class="button button-default button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>LittleLink</span><img class="icon" aria-hidden="true" src="images/icons/littlelink.svg"
-            alt="LittleLink Logo" loading="lazy"></a>
-
-        <!-- Bluesky Alt -->
-        <a class="button button-bluesky-alt" href="https://bsky.app/profile/did:plc:rdedejocimir7ubc5to5siu2"
-          target="_blank" rel="noopener" role="button"><span>Bluesky</span><img class="icon" aria-hidden="true"
-            src="images/icons/bluesky-alt.svg" alt="Bluesky Logo" loading="lazy"></a>
-
-        <!-- Dev.to -->
-        <a class="button button-dev-to button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Dev.to</span><img class="icon" aria-hidden="true" src="images/icons/dev-to.svg"
-            alt="Dev.to Logo" loading="lazy"></a>
-
-        <!-- Discord -->
-        <a class="button button-discord button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Discord</span><img class="icon" aria-hidden="true" src="images/icons/discord.svg"
-            alt="Discord Logo" loading="lazy"></a>
-
-        <!-- GitHub -->
-        <a class="button button-github" href="https://github.com/CristianoRFB" target="_blank" rel="noopener"
-          role="button"><span>GitHub</span><img class="icon" aria-hidden="true" src="images/icons/github.svg"
-            alt="GitHub Logo" loading="lazy"></a>
-
-        <!-- Google Play Store -->
-        <a class="button button-playstore button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Google Play Store</span><img class="icon" aria-hidden="true"
-            src="images/icons/google-play.svg" alt="Google Play Store Logo" loading="lazy"></a>
-
-        <!-- Instagram -->
-        <a class="button button-instagram button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Instagram</span><img class="icon" aria-hidden="true" src="images/icons/instagram.svg"
-            alt="Instagram Logo" loading="lazy"></a>
-
-        <!-- LinkedIn -->
-        <a class="button button-linked button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>LinkedIn</span><img class="icon" aria-hidden="true" src="images/icons/linkedin.svg"
-            alt="LinkedIn Logo" loading="lazy"></a>
-
-        <!-- OnlyFans -->
-        <a class="button button-onlyfans button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>OnlyFans (18+)</span><img class="icon" aria-hidden="true" src="images/icons/onlyfans.svg"
-            alt="OnlyFans Logo" loading="lazy"></a>
-
-        <!-- Pinterest -->
-        <a class="button button-pinterest" href="https://br.pinterest.com/crisfbueno10/" target="_blank" rel="noopener"
-          role="button"><span>Pinterest</span><img class="icon" aria-hidden="true" src="images/icons/pinterest.svg"
-            alt="Pinterest Logo" loading="lazy"></a>
-
-        <!-- Reddit -->
-        <a class="button button-reddit button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Reddit</span><img class="icon" aria-hidden="true" src="images/icons/reddit.svg"
-            alt="Reddit Logo" loading="lazy"></a>
-
-        <!-- Snapchat -->
-        <a class="button button-snapchat button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Snapchat</span><img class="icon" aria-hidden="true" src="images/icons/snapchat.svg"
-            alt="Snapchat Logo" loading="lazy"></a>
-
-        <!-- Spotify Alt -->
-        <a class="button button-spotify-alt" href="https://open.spotify.com/user/31cmfte4hzafqchjxmwl5wey7qci"
-          target="_blank" rel="noopener" role="button"><span>Spotify</span><img class="icon" aria-hidden="true"
-            src="images/icons/spotify-alt.svg" alt="Spotify Logo" loading="lazy"></a>
-
-        <!-- Steam Alt -->
-        <a class="button button-steam-alt" href="https://steamcommunity.com/profiles/76561199849309966" target="_blank"
-          rel="noopener" role="button"><span>Steam</span><img class="icon" aria-hidden="true"
-            src="images/icons/steam.svg" alt="Steam Logo" loading="lazy"></a>
-
-        <!-- Telegram -->
-        <a class="button button-telegram button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Telegram</span><img class="icon" aria-hidden="true" src="images/icons/telegram.svg"
-            alt="Telegram Logo" loading="lazy"></a>
-
-        <!-- Threads -->
-        <a class="button button-threads button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Threads</span><img class="icon" aria-hidden="true" src="images/icons/threads.svg"
-            alt="Threads Logo" loading="lazy"></a>
-
-        <!-- TikTok -->
-        <a class="button button-tiktok" href="https://www.tiktok.com/@svekte.seven.7" target="_blank" rel="noopener"
-          role="button"><span>TikTok</span><img class="icon" aria-hidden="true" src="images/icons/tiktok.svg"
-            alt="TikTok Logo" loading="lazy"></a>
-
-        <!-- Twitch -->
-        <a class="button button-twitch" href="https://www.twitch.tv/bnadarlinglv" target="_blank" rel="noopener"
-          role="button"><span>Twitch</span><img class="icon" aria-hidden="true" src="images/icons/twitch.svg"
-            alt="Twitch Logo" loading="lazy"></a>
-
-        <!-- WhatsApp -->
-        <a class="button button-whatsapp" href="https://wa.me/5517996543360" target="_blank" rel="noopener"
-          role="button"><span>WhatsApp</span><img class="icon" aria-hidden="true" src="images/icons/whatsapp.svg"
-            alt="WhatsApp Logo" loading="lazy"></a>
-
-        <!-- X -->
-        <a class="button button-x button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Follow on X</span><img class="icon" aria-hidden="true" src="images/icons/x.svg"
-            alt="X Logo" loading="lazy"></a>
-
-        <!-- MyAnimeList -->
-        <a class="button button-myanimelist" href="https://myanimelist.net/profile/svetke" target="_blank"
-          rel="noopener" role="button"><span>MyAnimeList</span><img class="icon" aria-hidden="true"
-            src="images/icons/generic-website.svg" alt="MyAnimeList" loading="lazy"></a>
-
-        <!-- YouTube Music -->
-        <a class="button button-yt button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Listen on YouTube Music</span><img class="icon" aria-hidden="true"
-            src="images/icons/youtube-music.svg" alt="YouTube Music Logo" loading="lazy"></a>
-
-        <!-- Generic Code -->
-        <a class="button button-default button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>View the code</span><img class="icon" aria-hidden="true"
-            src="images/icons/generic-code.svg" alt="Code Icon" loading="lazy"></a>
-
-        <!-- Generic Computer -->
-        <a class="button button-default button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Homelab Setup</span><img class="icon" aria-hidden="true"
-            src="images/icons/generic-computer.svg" alt="Computer Icon" loading="lazy"></a>
-
-        <!-- Generic Email -->
-        <a class="button button-default button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Email Us</span><img class="icon" aria-hidden="true" src="images/icons/generic-email.svg"
-            alt="Email Icon" loading="lazy"></a>
-
-        <!-- Generic Email Alt -->
-        <a class="button button-default button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Email Us</span><img class="icon" aria-hidden="true"
-            src="images/icons/generic-email-alt.svg" alt="Email Icon" loading="lazy"></a>
-
-        <!-- Generic Homepage -->
-        <a class="button button-default button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Visit Homepage</span><img class="icon" aria-hidden="true"
-            src="images/icons/generic-homepage.svg" alt="Homepage Icon" loading="lazy"></a>
-
-        <!-- Generic SMS -->
-        <a class="button button-default button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Send us a message</span><img class="icon" aria-hidden="true"
-            src="images/icons/generic-sms.svg" alt="SMS Icon" loading="lazy"></a>
-
-        <!-- Generic Website -->
-        <a class="button button-default button--disabled" href="#" aria-disabled="true" target="_blank" rel="noopener"
-          role="button"><span>Visit Website</span><img class="icon" aria-hidden="true" <div class="page-banner"
-            aria-hidden="true">
-      </div>
-
-      <!-- Loader Script -->
-      <script src="scripts/loader.js"></script>
-      <!-- Effects Script -->
-      <script src="scripts/effects.js"></script>
-      <!-- Cursor Script -->
-      <script src="scripts/cursor.js"></script>
-
-      <!-- Advanced Theme Switcher with Auto-Collapse -->
-      <script>
-        let collapseTimeout;
-        const switcher = document.querySelector('.theme-switcher');
-        const toggleBtn = document.querySelector('.theme-btn.toggle-btn');
-
-        function initTheme() {
-          const saved = localStorage.getItem('theme') || 'blood';
-          const html = document.documentElement;
-          const theme = saved;
-          html.setAttribute('class', `theme-${saved}`);
-          html.setAttribute('data-theme', saved);
-
-          document.querySelectorAll('.theme-btn:not(.toggle-btn)').forEach(btn => {
-            if (btn.getAttribute('data-theme') === saved) {
-              btn.classList.add('active');
-            }
-          });
-        }
-
-        function expandSwitcher() {
-          switcher.classList.remove('collapsed');
-          clearTimeout(collapseTimeout);
-
-          collapseTimeout = setTimeout(() => {
-            switcher.classList.add('collapsed');
-          }, 5000);
-        }
-
-        function changetheme(theme) {
-          const html = document.documentElement;
-          html.setAttribute('class', `theme-${theme}`);
-          html.setAttribute('data-theme', theme);
-          localStorage.setItem('theme', theme);
-
-          document.querySelectorAll('.theme-btn:not(.toggle-btn)').forEach(b => b.classList.remove('active'));
-          document.querySelector(`[data-theme="${theme}"]`).classList.add('active');
-
-          // Sync ARIA states and keyboard tabindex for theme buttons
-          document.querySelectorAll('.theme-btn:not(.toggle-btn)').forEach(b => {
-            const isActive = b.getAttribute('data-theme') === theme;
-            b.classList.toggle('active', isActive);
-            b.setAttribute('aria-checked', isActive ? 'true' : 'false');
-            b.setAttribute('tabindex', isActive ? '0' : '-1');
-          });
-
-          expandSwitcher();
-        }
-
-        // Initialize
-        initTheme();
-        switcher.classList.add('collapsed');
-
-        // Theme selection
-        document.querySelectorAll('.theme-btn:not(.toggle-btn)').forEach(btn => {
-          btn.addEventListener('click', function () {
-            const theme = this.getAttribute('data-theme');
-            changetheme(theme);
-          });
-        });
-
-        // Toggle button
-        toggleBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          const willExpand = switcher.classList.contains('collapsed');
-          // Toggle using centralized method so aria is updated
-          setSwitcherExpanded(willExpand);
-          clearTimeout(collapseTimeout);
-          if (!switcher.classList.contains('collapsed')) {
-            // Auto-collapse after timeout
-            collapseTimeout = setTimeout(() => {
-              setSwitcherExpanded(false);
-            }, 5000);
-          }
-        });
-
-        // Collapse on clicking outside
-        document.addEventListener('click', function (e) {
-          if (!switcher.contains(e.target) && switcher.classList.contains('collapsed') === false) {
-            // Intentional: keep expanded until user toggles or timeout
-          }
-        });
-
-        /* Sorting portfolio and contact links: active first (alphabetical), then inactive (alphabetical) */
-        (function sortLinkGroups() {
-          function sortLinks(containerSelector) {
-            const container = document.querySelector(containerSelector);
-            if (!container) return;
-            const links = Array.from(container.querySelectorAll('a.button'));
-            if (!links.length) return;
-
-            const isActive = (a) => !(a.classList.contains('button--disabled') || a.getAttribute('aria-disabled') === 'true');
-
-            const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
-
-            const active = links.filter(isActive).sort((a, b) => collator.compare(a.textContent.trim(), b.textContent.trim()));
-            const inactive = links.filter(l => !isActive(l)).sort((a, b) => collator.compare(a.textContent.trim(),
-              b.textContent.trim()));
-
-            // Rebuild container: active first, then a small separator, then inactive
-            container.innerHTML = '';
-            active.forEach(a => container.appendChild(a));
-            if (inactive.length) {
-              const sep = document.createElement('div');
-              sep.className = 'link-separator';
-              sep.setAttribute('aria-hidden', 'true');
-              sep.style.height = '0.5rem';
-              container.appendChild(sep);
-              inactive.forEach(a => container.appendChild(a));
-            }
-          }
-
-          sortLinks('#portfolio-links');
-          sortLinks('#contact-links');
-        })();
-
-        /* Improved Theme Switcher Accessibility: keyboard navigation and aria states */
-        const themeButtons = Array.from(document.querySelectorAll('.theme-btn:not(.toggle-btn)'));
-
-        // Make theme buttons keyboard navigable (arrow keys)
-        themeButtons.forEach((btn, idx) => {
-          btn.setAttribute('role', 'radio');
-          btn.setAttribute('aria-checked', btn.classList.contains('active') ? 'true' : 'false');
-          btn.setAttribute('tabindex', btn.classList.contains('active') ? '0' : '-1');
-
-          btn.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-              e.preventDefault();
-              const next = themeButtons[(idx + 1) % themeButtons.length];
-              next.focus();
-            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-              e.preventDefault();
-              const prev = themeButtons[(idx - 1 + themeButtons.length) % themeButtons.length];
-              prev.focus();
-            } else if (e.key === ' ' || e.key === 'Enter') {
-              e.preventDefault();
-              btn.click();
-            }
-          });
-        });
-
-        // Keep toggleBtn aria-expanded in sync
-        function setSwitcherExpanded(expanded) {
-          if (expanded) {
-            switcher.classList.remove('collapsed');
-            toggleBtn.setAttribute('aria-expanded', 'true');
-          } else {
-            switcher.classList.add('collapsed');
-            toggleBtn.setAttribute('aria-expanded', 'false');
-          }
-        }
-
-        // initialize aria-expanded (start collapsed)
-        setSwitcherExpanded(false);
-      </script>
-</body>
-
+    <dialog class="challenge-dialog" data-challenge-dialog aria-labelledby="challenge-heading">
+      <form data-challenge-form method="dialog">
+        <p class="eyebrow">VERIFICAÇÃO DE ACESSO</p>
+        <h2 id="challenge-heading">Desafio para <span data-challenge-title></span></h2>
+        <p data-challenge-question></p>
+        <label for="challenge-answer">Sua resposta</label>
+        <input id="challenge-answer" name="challenge-answer" type="text" autocomplete="off" required>
+        <p class="form-notice" data-challenge-notice role="status"></p>
+        <p class="form-error" data-challenge-error role="alert"></p>
+        <div class="dialog-actions">
+          <button class="button button--quiet" type="button" data-close-dialog>Fechar</button>
+          <button class="button button--primary" type="submit" data-challenge-submit>Validar</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
 </html>

@@ -1,0 +1,20 @@
+classDiagram
+  class Resource {
+    id
+    name
+    platform
+    href
+    category
+    featured
+  }
+  class AccessRule {
+    access
+    challengeId
+  }
+  class Grant {
+    resourceId
+    challengeId
+    sessionOnly
+  }
+  Resource --> AccessRule
+  AccessRule --> Grant : only when LOCK

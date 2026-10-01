@@ -1,0 +1,6 @@
+flowchart TD
+  CounterPolicy --> CounterConfigured
+  CounterConfigured -->|no, current state| NoRequestAndNoCounterShown
+  CounterConfigured -->|yes, future configuration only| ValidateProviderAndPrivacy
+  ValidateProviderAndPrivacy -. not implemented .-> OptionalDecorativeCounter
+  OptionalDecorativeCounter -. requires fallback .-> TimeoutAndFallback
