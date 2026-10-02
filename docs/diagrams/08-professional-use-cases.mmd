@@ -1,8 +1,11 @@
 flowchart TD
-  ProfessionalVisitor --> ProfessionalHome --> PublicGitHubProfile
-  ProfessionalHome --> ProjectsOpen
-  ProfessionalHome --> LinkedInOpenIfConfigured
-  ProfessionalHome --> CurriculumPageOpen --> GitHubBackedSummary
-  GitHubBackedSummary --> PublicBioAndProjects
-  GitHubBackedSummary --> NoInventedPDF
-  ProfessionalHome -. hidden .-> PersonalMediaAndGames
+  ProfessionalEntry --> ProfessionalEditorialHome
+  ProfessionalEditorialHome --> PublicProfessionalContentAtEdge
+  ProfessionalEditorialHome --> CuratedCaseStudies
+  ProfessionalEditorialHome --> SkillsFromObservedTechnologies
+  ProfessionalEditorialHome --> GitHubAndLinkedInOpen
+  ProfessionalEditorialHome --> CurriculumPageOpen --> FactualSummaryWithoutInventedPDF
+  ProfessionalEditorialHome --> ContactAvailability
+  ContactAvailability -->|configured real DB| ValidatedRateLimitedForm
+  ContactAvailability -->|disabled| PublicContactDestinations
+  ProfessionalPolicy --> PersonalMediaGamesDiscordSpotifyNotRendered

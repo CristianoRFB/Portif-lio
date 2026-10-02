@@ -1,7 +1,11 @@
 flowchart TD
-  DiscordOrTikTokVisitor --> PersonalHome --> GamesAndSocialOpen
-  PersonalHome --> ProjectsOpen
-  PersonalHome --> GitHubLock --> GitHubChallenge
-  GitHubChallenge -->|configured match| ScopedGitHubGrant
-  GitHubChallenge -->|missing verifier| FailClosed
-  PersonalHome -. hidden .-> LinkedInAndCurriculum
+  DirectDiscordOrTikTok --> PersonalEditorialHome
+  PersonalEditorialHome --> ProjectsOpen
+  PersonalEditorialHome --> GamesAndConfiguredSocialLinksOpen
+  PersonalEditorialHome --> GitHubLock --> GitHubChallenge
+  GitHubChallenge --> WorkerVerification
+  WorkerVerification -->|Secrets absent or invalid candidate| RemainsLocked
+  WorkerVerification -->|valid exact challenge| SignedGitHubCookie
+  SignedGitHubCookie --> GitHubDestinationOnly
+  PersonalEditorialHome --> PersonalBannerAndSeparateAvatar
+  PersonalPolicy --> LinkedInCurriculumProfessionalIdentityNotRendered

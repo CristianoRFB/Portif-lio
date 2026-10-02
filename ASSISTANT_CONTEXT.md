@@ -1,26 +1,13 @@
-# Assistant Context (human-readable)
+# Contexto de manutenção — SVETKESEVEN V3
 
-This repository includes a machine-readable file `assistant_context.json` that the assistant will read before making any changes.
+`assistant_context.json` guarda o mapa corrente do projeto e histórico de mudanças. O repositório principal é CristianoRFB/Portif-lio; produção Cloudflare usa o Worker portif-lio. Registros V1/V2 são históricos, não evidência atual de testes/publicação.
 
-Purpose
-- Provide high-level information about the project so an assistant (human or programmatic) can make minimal, correct edits.
-- Track a changelog of assistant-made edits.
+Antes de editar, ler o contexto, source of truth e os módulos afetados. Os 11 documentos em `docs/00-source-of-truth` são editados manualmente; nenhuma automação deve sobrescrever as regras.
 
-How the assistant will use this file
-- Read `assistant_context.json` before applying any patch.
-- When making changes, append an entry to `modification_log` describing date, files changed and a short description.
-- If available, use `scripts/update_assistant_context.py` to update the JSON safely.
+Preservar EntrySource → AccessRouter → AudiencePolicy → PermissionEngine → Navigation/Content Resolver. Uma aplicação; HIDDEN omitido, LOCK de recurso específico. Fonte/rota não autentica. O nome `scripts/v2` é histórico e permanece na V3.
 
-What is stored in `assistant_context.json`
-- `important_files`: quick map of files and roles
-- `conventions`: coding and commit conventions to observe
-- `link_mappings`: known social link selectors and their hrefs
-- `modification_log`: array of change entries
+Challenges privados vivem no Worker/Secrets. Não guardar respostas, hashes privados, credenciais ou signing keys neste contexto, em testes, documentação ou logs. Grants do frontend refletem cookies verificados pelo servidor.
 
-Guidelines for humans and agents
-- Keep changes minimal and targeted.
-- Do not reformat entire files unless necessary.
-- Preserve existing style and indentation.
+Adicionar entradas a `modification_log` com arquivo/data/descrição factuais. Resultados de teste, inspeção e deploy só entram depois da execução. A matriz `docs/validation/v3-requirements-checklist.md` mantém gates obrigatórios; não preencher pendências com inferências.
 
-If you want automation
-- I added a simple script at `scripts/update_assistant_context.py` to append log entries. Run it with Python to add entries programmatically.
+Destinos de links ausentes e fatos profissionais não são inventados. Alterações devem preservar URLs reais legadas e a separação das três audiências. Atualizar docs/diagramas quando a semântica da implementação mudar.

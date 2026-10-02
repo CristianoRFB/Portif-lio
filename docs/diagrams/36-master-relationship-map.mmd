@@ -1,8 +1,12 @@
 flowchart TD
-  SourceOfTruth --> Policies --> RouterAndNavigation
-  Policies --> ContentResolver --> UI
-  RouterAndNavigation --> UI
-  Policies --> ChallengeScopeAndSessionGrant
-  UI --> MotionAndPerformance
-  UI --> OptionalIntegrations
-  SourceOfTruth --> DiagramsTestsAndTraceability --> AuditAndDeployGate
+  SourceOfTruth --> CentralPolicies --> RouterNavigationAndContent
+  RouterNavigationAndContent --> EditorialUI
+  CentralPolicies --> WorkerPolicyParity
+  WorkerPolicyParity --> PrivateChallengeAndScopedCookies
+  EditorialUI --> MotionAndPerformance
+  EditorialUI --> OptionalIntegrationProviders
+  PrivateChallengeAndScopedCookies --> PermissionEngine
+  SourceOfTruth --> ThirtySixDiagramsAndTraceability
+  ThirtySixDiagramsAndTraceability --> TestsAndVisualEvidence
+  TestsAndVisualEvidence --> FinalCommitAndCloudflareBuild
+  FinalCommitAndCloudflareBuild --> OpenDeployAndVerifyCommit

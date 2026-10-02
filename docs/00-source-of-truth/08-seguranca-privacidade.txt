@@ -1,7 +1,11 @@
-SEGURANÇA E PRIVACIDADE
+SEGURANÇA E PRIVACIDADE — V3
 
-Não embutir tokens, respostas de desafio, credenciais ou dados privados. APIs públicas são chamadas do navegador sem autenticação. Links externos exigem HTTPS, avatar GitHub é validado pelo host e texto remoto é escapado. Nenhuma resposta de desafio é persistida. Concessões duram apenas na sessão.
+Tokens, respostas, verificadores privados e signing keys não pertencem ao frontend, bundle, assets, documentação ou Git. Secrets do Worker validam challenges no servidor. Candidatos não são persistidos/logados; cookies assinados HttpOnly só autorizam seu recurso/desafio e expiram; a policy corrente continua aplicada. Frontend não cria autoridade em browser storage.
 
-Separação de identidade é política e estrutura de renderização: Professional não inclui mídia pessoal, presença Discord/Spotify ou links sociais pessoais. Instagram é a única ponte híbrida; LinkedIn só aparece quando sua URL real estiver cadastrada. Não alegar que hash client-side protege segredo.
+EntrySource/hash/rota é seleção de contexto público, não autenticação. HIDDEN é ausência de UI, não segredo contra inspeção de arquivos/API pública. Dados públicos externamente não se tornam privados por policy. Separar conteúdo profissional carregado sob demanda reduz exposição acidental no PERSONAL.
 
-Cache session/local pode guardar dados públicos e tema; o usuário pode apagá-lo. Sem analytics, counter ou OAuth ativos. GitHub Pages pode aplicar sua própria retenção de logs.
+Professional não monta mídia pessoal, Discord, Spotify, Games ou redes pessoais. HYBRID mantém LinkedIn OPEN; PERSONAL omite LinkedIn/currículo/identidade profissional. URLs registradas não são inferidas de usernames ou arquivos locais. Texto remoto é escapado; URLs/arte usam protocolos e hosts seguros.
+
+Preferência de tema/cache público isolados de grants. APIs same-origin validam método, origem, tamanho, escopo e limites. Counter/contact opcionais permanecem desativados sem configuração; formulário só confirma persistência aceita, nunca encaminhamento fictício.
+
+Cloudflare pode manter seus próprios logs. Nenhum analytics é habilitado implicitamente. Retenção/encaminhamento de mensagens e eventual contador devem estar coerentes com privacy.html e docs antes de ativação real.

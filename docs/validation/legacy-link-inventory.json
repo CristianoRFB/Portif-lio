@@ -684,5 +684,25 @@
       "source": "assistant_context.json > link_mappings.tiktok",
       "action": "Não ativado: conflita com o href TikTok presente no HTML legado; requer confirmação de qual perfil manter."
     }
-  ]
+  ],
+  "v3HttpRecheck": {
+    "date": "2026-10-02",
+    "method": "GET público via HttpClient; sem autenticação; sem ler body",
+    "attempted": 9,
+    "runtimeValidated": 0,
+    "notRuntimeValidated": [
+      "bluesky",
+      "github",
+      "pinterest",
+      "spotify",
+      "steam",
+      "tiktok",
+      "twitch",
+      "whatsapp",
+      "myanimelist"
+    ],
+    "reason": "A conexão ao proxy local 127.0.0.1:9 foi recusada nas nove tentativas. Nenhum HTTP de destino observado; não é evidência de link quebrado.",
+    "classificationsChanged": false,
+    "noneDeclaredBroken": true
+  }
 }

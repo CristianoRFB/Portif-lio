@@ -1,11 +1,13 @@
-SVETKESEVEN V2 — CONTEXTO GERAL
+SVETKESEVEN V3 — CONTEXTO GERAL
 
-Um único site estático, publicado pela raiz da branch main no GitHub Pages. A arquitetura atual é HTML, CSS e JavaScript ES modules, sem etapa de build e sem backend. Não migrar para framework sem evidência de necessidade.
+Um frontend estático HTML/CSS/ES modules, servido pelo Worker existente portif-lio no Cloudflare. Repositório principal: https://github.com/CristianoRFB/Portif-lio. Produção conhecida: https://portif-lio.acai-mais-sabor.workers.dev/. Nenhum framework é necessário; scripts/v2 mantém a arquitetura existente e seu nome histórico.
 
-Entradas: DIRECT, DISCORD e TIKTOK usam PERSONAL; INSTAGRAM usa HYBRID; PROFESSIONAL usa PROFESSIONAL. É uma aplicação com políticas centrais, não cinco sites.
+Fluxo: EntrySource -> AccessRouter -> AudiencePolicy -> PermissionEngine -> NavigationResolver/ContentResolver -> UI -> MotionManager/PerformanceManager -> integrações opcionais. DIRECT, DISCORD e TIKTOK usam PERSONAL; INSTAGRAM usa HYBRID; PROFESSIONAL usa PROFESSIONAL. Uma aplicação; nenhuma origem é autenticação.
 
-Invariantes: OPEN, LOCK e HIDDEN são estados diferentes; integrações enriquecem e não bloqueiam o primeiro render; nenhum segredo privado no frontend; manter identidade pessoal fora do contexto profissional; manter links antigos com destino conhecido; desafio casual no cliente não é autenticação forte; reduzir movimento quando o usuário prefere movimento reduzido.
+Invariantes: OPEN/LOCK/HIDDEN distintos; HIDDEN ausente inclusive de sugestões de existência; grants de um recurso; segredos só no Worker; primeiro render sem APIs; Professional sem arte, jogos ou presença pessoal; nenhum dado, link, métrica ou atividade inventada.
 
-Assets pessoais enviados pelo usuário: ícone WebP e GIF principal em módulos sociais; cinco imagens WebP em galerias pessoais/híbridas. O contexto Professional usa a foto pública de perfil do GitHub autorizada pelo usuário.
+Direção V3: PERSONAL editorial preto/carvão/branco e vermelho restrito, GIF próprio e avatar separado; HYBRID ponte pessoal/técnica; PROFESSIONAL composição técnica sóbria, azul frio discreto e identidade pública profissional. Mobile tem composição própria; motion real, controlado e reduzível.
 
-Limitações confirmadas: 21 links antigos sem destino; Instagram e Discord sem URL cadastrada; LinkedIn recuperado do link público do perfil GitHub, com HTTP não validado pelo ambiente; PDF de currículo não fornecido; respostas/verificadores dos desafios ausentes; ID Lanyard/Discord ausente. Ver docs/validation/architecture-conflicts.md e `docs/validation/legacy-link-inventory.json`.
+Cloudflare: STATIC-FIRST, EDGE-WHEN-USEFUL, ZERO-RECURRING-COST. Challenges no servidor; providers, contador e contato desacoplados. Recursos sem configuração ficam desativados, sem fingir sucesso. Não renomear acai-mais-sabor.workers.dev nem mudar DNS de outros sistemas.
+
+Configurações ausentes em docs/validation/architecture-conflicts.md. Evidência V3 em docs/validation/v3-requirements-checklist.md; auditorias históricas não provam o deploy corrente.

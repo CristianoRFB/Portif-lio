@@ -1,0 +1,63 @@
+// Public editorial data. Professional identity and repository destinations stay at the edge.
+export const CURATED_PROJECTS = Object.freeze([
+  {
+    slug: "sistema-de-banca",
+    title: "Sistema de Banca",
+    category: "Operação / PWA",
+    description: "Catálogo público, reservas e operação de uma banca de consignação em uma aplicação web instalável.",
+    language: "TypeScript",
+    technologies: ["React", "TypeScript", "Cloudflare Workers", "Firestore", "PWA"],
+    featured: true,
+    caseStudy: {
+      problem: "Reunir catálogo, reservas de clientes e operação de consignação em uma experiência para celular.",
+      solution: "Interface React com API no edge, autenticação e transações. O processamento OCR ocorre no dispositivo.",
+      features: ["Catálogo e reservas", "Operação de consignação", "OCR local", "Autenticação e escopo por banca"],
+      status: "Implementação pública; configuração operacional e publicação descritas como pendentes no repositório.",
+    },
+  },
+  {
+    slug: "acai-mais-sabor",
+    title: "Açaí Mais Sabor",
+    category: "Pedidos / Gestão",
+    description: "Cardápio, montagem de açaí, checkout e acompanhamento de pedidos, com painel de operação e entregas.",
+    language: "TypeScript",
+    technologies: ["React", "TypeScript", "Firebase", "Cloud Functions", "Tailwind CSS"],
+    featured: true,
+    caseStudy: {
+      problem: "Conectar a escolha do cliente à preparação, ao acompanhamento e à entrega de pedidos.",
+      solution: "Fluxo de montagem e checkout com código de acompanhamento, integrado à gestão de catálogo, pedidos, caixa e entregas.",
+      features: ["Monte seu copo", "Carrinho e checkout", "Acompanhamento por código", "Painel de pedidos e catálogo", "Caixa, finanças e entregas"],
+      status: "Código e documentação públicos; disponibilidade de produção depende da configuração operacional.",
+    },
+  },
+  {
+    slug: "learnmathk",
+    title: "LearnMathK / Kei Study",
+    category: "Educação / Offline",
+    description: "Aplicativo de estudos instalável, com conteúdo, exercícios, revisão espaçada e armazenamento no navegador.",
+    language: "TypeScript",
+    technologies: ["React", "TypeScript", "IndexedDB", "Service Worker", "Web Audio", "PWA"],
+    featured: true,
+    caseStudy: {
+      problem: "Organizar estudos, prática e revisões com acesso offline e dados no próprio dispositivo.",
+      solution: "Conteúdo por matéria, correção local, flashcards e caderno de erros em uma aplicação sem backend.",
+      features: ["Exercícios com correção local", "Flashcards e revisão espaçada", "Caderno de erros", "Backup e exportação", "Funcionamento offline"],
+      status: "Aplicativo de estudos com foco em uso offline. Kei Study é o nome atual do projeto.",
+    },
+  },
+  {
+    slug: "landing-page-clinica-estetica",
+    title: "Landing page para clínica de estética",
+    category: "Web / Editorial",
+    description: "Página responsiva com tratamentos por objetivo, seleção de interesse e contato via WhatsApp.",
+    language: "CSS",
+    technologies: ["HTML", "CSS", "JavaScript", "SEO", "Acessibilidade"],
+    featured: false,
+    caseStudy: {
+      problem: "Apresentar tratamentos e facilitar o primeiro contato da visitante no celular.",
+      solution: "Jornada editorial com seleção de interesse e período, seguida de mensagem preenchida no WhatsApp.",
+      features: ["Tratamentos por objetivo", "Mensagem de contato contextual", "CTA mobile", "FAQ e localização", "Movimento reduzido e navegação por teclado"],
+      status: "Código público; o repositório mantém um checklist de conteúdo e publicação.",
+    },
+  },
+]);

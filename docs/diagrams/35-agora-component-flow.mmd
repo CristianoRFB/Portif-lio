@@ -1,7 +1,12 @@
 flowchart TD
-  SocialHome --> LanyardIntegrationEnabled
-  LanyardIntegrationEnabled -->|no ID or disabled| SpotifyUnavailableFallback
-  LanyardIntegrationEnabled -->|enabled| TimedActivityRequest --> SpotifyActive
-  SpotifyActive -->|yes| TrackAndRealAlbumArt
-  SpotifyActive -->|no or request failure| SpotifyUnavailableFallback
-  ProfessionalHome --> NoNowPlayingCardOrGitHubActivity
+  HomePolicy --> AllowedNowSources
+  AllowedNowSources --> SocialLanyardAvailability
+  SocialLanyardAvailability -->|disabled or failure| NeutralPresenceFallback
+  SocialLanyardAvailability -->|available| ObservedStatusGameAndSpotify
+  ObservedStatusGameAndSpotify --> RealStatusAndActivity
+  ObservedStatusGameAndSpotify -->|active valid track| RealMusicAndArtwork
+  AllowedNowSources --> GitHubResourceAccess
+  GitHubResourceAccess -->|OPEN or verified grant| RealCuratedRecentPublicEvent
+  GitHubResourceAccess -->|LOCK without grant| NoProfessionalActivityLeak
+  RealCuratedRecentPublicEvent -->|no event or API failure| NeutralActivityFallback
+  ProfessionalPolicy --> NoDiscordSpotifyOrPersonalMedia

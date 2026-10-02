@@ -1,101 +1,96 @@
-import { PROFESSIONAL_PROFILE, STATIC_PROJECTS } from "../data.mjs";
+import { ACCESS, AUDIENCE_POLICIES, ENTRY_SOURCES } from "../data.mjs";
+import { resolveProjects } from "../content-resolver.mjs";
 
-const API_ROOT = "https://api.github.com";
-const CACHE_PREFIX = "sv7:github-public:v2:";
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const PROFILE_FALLBACK = Object.freeze({ name: "", bio: "", avatarUrl: null, htmlUrl: null });
+
+function sourceContext(value = "professional") {
+  const source = ENTRY_SOURCES[String(value).toLowerCase()];
+  return source ? { source: source.id.toLowerCase(), policy: AUDIENCE_POLICIES[source.policyId] } : null;
+}
+
+function safeHttpsUrl(value, hosts = []) {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" && (!hosts.length || hosts.includes(parsed.hostname)) ? parsed.href : "";
+  } catch { return ""; }
+}
+
+function cleanText(value, limit = 600) {
+  return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, limit) : "";
+}
 
 function cleanBio(value) {
-  return String(value || "")
-    .replace(/\s+/g, " ")
-    .replace(/(?:\s*\|\s*)+$/, "")
-    .trim() || PROFESSIONAL_PROFILE.fallbackBio;
-}
-
-function readCache(storage, key) {
-  try {
-    const cached = JSON.parse(storage?.getItem(`${CACHE_PREFIX}${key}`) ?? "null");
-    return cached && Date.now() - cached.savedAt < CACHE_TTL_MS ? cached.value : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeCache(storage, key, value) {
-  try {
-    storage?.setItem(`${CACHE_PREFIX}${key}`, JSON.stringify({ savedAt: Date.now(), value }));
-  } catch {
-    // The public-data fallback does not depend on browser storage.
-  }
+  return cleanText(value).replace(/(?:\s*\|\s*)+$/, "").trim();
 }
 
 async function requestJson(path, options = {}) {
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
-  if (typeof fetchImpl !== "function") throw new Error("fetch indisponível");
+  if (typeof fetchImpl !== "function") throw new Error("unavailable");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), options.timeoutMs ?? 4000);
   try {
-    const response = await fetchImpl(`${API_ROOT}${path}`, {
+    const response = await fetchImpl(path, {
       signal: controller.signal,
-      credentials: "omit",
-      headers: { Accept: "application/vnd.github+json" },
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
     });
-    if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-    return await response.json();
-  } finally {
-    clearTimeout(timeout);
-  }
+    if (!response.ok) throw new Error("unavailable");
+    const data = await response.json();
+    if (data?.ok !== true) throw new Error("unavailable");
+    return data;
+  } finally { clearTimeout(timeout); }
 }
 
 export async function loadPublicProfile(options = {}) {
-  const storage = options.storage ?? globalThis.sessionStorage;
-  const cached = readCache(storage, "profile");
-  if (cached) return { ...cached, bio: cleanBio(cached.bio) };
-
+  const context = sourceContext(options.source);
+  if (!context?.policy.integrations.github) return null;
   try {
-    const data = await requestJson(`/users/${encodeURIComponent(PROFESSIONAL_PROFILE.login)}`, options);
-    const profile = {
-      login: data.login || PROFESSIONAL_PROFILE.login,
-      name: data.name || PROFESSIONAL_PROFILE.fallbackName,
-      bio: cleanBio(data.bio),
-      avatarUrl: /^https:\/\/avatars\.githubusercontent\.com\//.test(data.avatar_url || "") ? data.avatar_url : null,
-      htmlUrl: /^https:\/\/github\.com\//.test(data.html_url || "") ? data.html_url : `https://github.com/${PROFESSIONAL_PROFILE.login}`,
-    };
-    writeCache(storage, "profile", profile);
-    return profile;
-  } catch {
+    const payload = await requestJson(`/api/content/professional?source=${context.source}`, options);
+    const profile = payload.profile;
     return {
-      login: PROFESSIONAL_PROFILE.login,
-      name: PROFESSIONAL_PROFILE.fallbackName,
-      bio: PROFESSIONAL_PROFILE.fallbackBio,
-      avatarUrl: PROFESSIONAL_PROFILE.avatarUrl || null,
-      htmlUrl: `https://github.com/${PROFESSIONAL_PROFILE.login}`,
+      login: cleanText(profile?.login, 80),
+      name: cleanText(profile?.name, 160),
+      bio: cleanBio(profile?.bio),
+      avatarUrl: safeHttpsUrl(profile?.avatarUrl, ["avatars.githubusercontent.com"]) || null,
+      htmlUrl: safeHttpsUrl(profile?.htmlUrl, ["github.com"]) || null,
     };
-  }
+  } catch { return { ...PROFILE_FALLBACK }; }
 }
 
 export async function loadPublicProjects(options = {}) {
-  const storage = options.storage ?? globalThis.sessionStorage;
-  const cached = readCache(storage, "projects");
-  if (cached) return cached;
-
+  const context = sourceContext(options.source);
+  if (!context?.policy.integrations.github) return resolveProjects();
   try {
-    const repositories = await requestJson(`/users/${encodeURIComponent(PROFESSIONAL_PROFILE.login)}/repos?per_page=100&sort=updated`, options);
-    const projects = repositories
-      .filter((repo) => !repo.fork && !repo.archived && String(repo.name || "").toLowerCase() !== PROFESSIONAL_PROFILE.login.toLowerCase())
-      .map((repo) => ({
-        slug: String(repo.name || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, ""),
-        title: repo.name || "",
-        description: repo.description || "",
-        language: repo.language || "",
-        url: /^https:\/\/github\.com\//.test(repo.html_url || "") ? repo.html_url : "",
-        homepage: /^https:\/\//.test(repo.homepage || "") ? repo.homepage : "",
-        updatedAt: repo.updated_at || "",
-        featured: false,
-      }))
-      .filter((project) => project.slug && project.title && project.url);
-    writeCache(storage, "projects", projects);
-    return projects;
-  } catch {
-    return [...STATIC_PROJECTS];
-  }
+    const payload = await requestJson(`/api/content/professional?source=${context.source}`, options);
+    return resolveProjects(payload.projects);
+  } catch { return resolveProjects(); }
+}
+
+export async function loadProfessionalResources(options = {}) {
+  const context = sourceContext(options.source);
+  if (!context) return {};
+  const entries = await Promise.all(["github", "linkedin"].map(async (resourceId) => {
+    if (context.policy.resources[resourceId]?.access === ACCESS.HIDDEN) return null;
+    try {
+      const payload = await requestJson(`/api/resource/${resourceId}?source=${context.source}`, options);
+      const hosts = resourceId === "github" ? ["github.com"] : ["www.linkedin.com", "linkedin.com"];
+      const href = safeHttpsUrl(payload.href, hosts);
+      return href ? [resourceId, href] : null;
+    } catch { return null; }
+  }));
+  return Object.fromEntries(entries.filter(Boolean));
+}
+
+export async function loadGithubActivity(options = {}) {
+  const context = sourceContext(options.source);
+  if (!context?.policy.integrations.github) return null;
+  try {
+    const payload = await requestJson(`/api/integrations/github?source=${context.source}`, options);
+    const activity = payload.activity;
+    const url = safeHttpsUrl(activity?.url, ["github.com"]);
+    const occurredAt = typeof activity?.occurredAt === "string" && Number.isFinite(Date.parse(activity.occurredAt)) ? activity.occurredAt : "";
+    const title = cleanText(activity?.title, 120);
+    if (!url || !occurredAt || !title) return null;
+    return { title, repository: cleanText(activity.repository, 160), type: cleanText(activity.type, 80), url, occurredAt };
+  } catch { return null; }
 }

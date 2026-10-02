@@ -6,15 +6,25 @@ classDiagram
     href
     category
     featured
+    dynamicIntegration
   }
   class AccessRule {
     access
     challengeId
   }
-  class Grant {
+  class SignedGrant {
+    version
     resourceId
     challengeId
-    sessionOnly
+    issuedAt
+    expiresAt
+  }
+  class WorkerDestination {
+    resourceId
+    safeHref
+    curatedProjectSlug
   }
   Resource --> AccessRule
-  AccessRule --> Grant : only when LOCK
+  AccessRule --> SignedGrant : only eligible LOCK
+  SignedGrant --> WorkerDestination : exact resource
+  AccessRule --> WorkerDestination : OPEN or verified LOCK

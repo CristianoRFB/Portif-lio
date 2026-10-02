@@ -1,6 +1,10 @@
-flowchart LR
-  DiscordEntry --> PersonalIdentityAndMedia
-  TikTokEntry --> PersonalIdentityAndMedia
-  InstagramEntry --> HybridIdentity --> LinkedInIfConfigured
-  ProfessionalEntry --> PublicGitHubPhotoBioProjects
-  ProfessionalEntry -. HIDDEN .-> PersonalArtDiscordSpotifyGamesSocialLinks
+flowchart TD
+  CommonStaticPayload --> PoliciesQuestionsNeutralCasesAndPersonalArt
+  DiscordAndTikTok --> PersonalIdentityAndMedia
+  Instagram --> HybridIdentity --> LinkedInResourceOpen
+  Professional --> ExplicitProfessionalEndpoint
+  WorkerOnlyProfessionalModule --> ExplicitProfessionalEndpoint
+  ExplicitProfessionalEndpoint --> PublicNamePhotoBioCuratedDestinations
+  ProfessionalPolicy --> PersonalArtDiscordSpotifyGamesNotMounted
+  PersonalPolicy --> ProfessionalIdentityLinkedInCurriculumNotMounted
+  PublicRepoAndProfessionalRoute --> ExternallyPublicNoSecrecyPromise

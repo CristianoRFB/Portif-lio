@@ -1,5 +1,9 @@
-MOTION SYSTEM
+MOTION SYSTEM — V3
 
-Perfis derivados da audiência e ambiente: PERSONAL HIGH como intenção, HYBRID MEDIUM, PROFESSIONAL MEDIUM; dispositivo/reduced-motion pode reduzir a qualidade efetiva a LOW. Motion não pode alterar conteúdo ou permissão.
+MotionManager e PerformanceManager controlam efeitos reais. Intenção PERSONAL HIGH; HYBRID e PROFESSIONAL MEDIUM; perfil efetivo limitado por ambiente e preferência. Decoração nunca altera conteúdo, funcionalidade ou permissão.
 
-Movimento decorativo é CSS e pode degradar. GIF principal aparece em social quando movimento é permitido e é substituído pelo ícone se prefers-reduced-motion: reduce. Focus, teclado, conteúdo principal e navegação não dependem de animação.
+PERSONAL tem no máximo um efeito assinatura atrás do conteúdo, sem interceptar ponteiro, e três a cinco microefeitos. PROFESSIONAL usa luz azul/branca e profundidade discretas. Preferir transform/opacity, requestAnimationFrame para ponteiro, IntersectionObserver para reveals e limpeza de listeners/observers ao mudar a view.
+
+Touch/coarse pointer não executa efeito de mouse. HIGH -> MEDIUM -> LOW desliga decoração cara antes de funcionalidade. prefers-reduced-motion pede estado estático: desliga assinatura/parallax/reveals animados e GIF automático. Banner e avatar permanecem distintos.
+
+Foco, teclado, modais, conteúdo e navegação funcionam sem motion. Efeitos implementados e evidência em docs/validation/performance-plan.md; existência do manager não prova desempenho.

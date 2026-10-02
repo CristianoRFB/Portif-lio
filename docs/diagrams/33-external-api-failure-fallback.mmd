@@ -1,8 +1,11 @@
 flowchart TD
-  StaticFirstRender --> OptionalAPIRequest --> TimeoutCheck
-  TimeoutCheck -->|timeout| LocalFallback
-  TimeoutCheck -->|response| ValidatePayload
-  ValidatePayload -->|valid| NormalizeData
-  ValidatePayload -->|invalid| LocalFallback
-  NormalizeData --> EnhanceAfterRender
-  LocalFallback --> EnhanceAfterRender
+  StaticContentAndNavigation --> OptionalRequestAfterRender
+  OptionalRequestAfterRender --> SessionPolicyAndProviderAvailability
+  SessionPolicyAndProviderAvailability -->|disabled or denied| KeepStaticNeutralFallback
+  SessionPolicyAndProviderAvailability -->|available| TimedSameOriginRequest
+  TimedSameOriginRequest --> WorkerTimedUpstreamRequest
+  WorkerTimedUpstreamRequest -->|timeout failure invalid| KeepStaticNeutralFallback
+  WorkerTimedUpstreamRequest -->|valid| NormalizeAndEscape
+  NormalizeAndEscape --> EnhanceAllowedExistingView
+  ViewChangedDuringRequest --> IgnoreStaleResult
+  KeepStaticNeutralFallback --> ContentRemainsUsable

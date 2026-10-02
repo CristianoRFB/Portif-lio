@@ -1,9 +1,15 @@
 flowchart TD
-  AppShell --> CoreContext
-  CoreContext --> Router
-  CoreContext --> PermissionEngine
-  CoreContext --> ContentResolver
-  CoreContext --> NavigationResolver
-  AppShell --> UI --> ChallengeDialog
-  UI --> MotionManager --> PerformanceManager
-  UI --> Integrations
+  AppShell --> ContextAndRail
+  ContextAndRail --> AccessRouter
+  ContextAndRail --> NavigationResolver
+  AppShell --> EditorialPage
+  EditorialPage --> ContentResolver
+  EditorialPage --> PermissionEngine
+  EditorialPage --> CuratedProjectsAndDetails
+  EditorialPage --> AllowedNowModule
+  EditorialPage --> ResourceDirectory
+  EditorialPage --> ChallengeDialog
+  ChallengeDialog --> ChallengeClient --> WorkerAPI
+  EditorialPage --> OptionalContactClient --> WorkerContact
+  AppShell --> MotionManager
+  PerformanceManager --> MotionManager

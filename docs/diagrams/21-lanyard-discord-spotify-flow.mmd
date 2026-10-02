@@ -1,7 +1,11 @@
 flowchart TD
-  ProfessionalPolicy --> NoLanyardCall
-  PersonalOrHybridHome --> DiscordIDConfigured
-  DiscordIDConfigured -->|no| SpotifyUnavailableFallback
-  DiscordIDConfigured -->|yes| LanyardTimeoutCall --> ActiveTrackAndArtwork
-  ActiveTrackAndArtwork -->|yes| CurrentTrackAndRealCover
-  ActiveTrackAndArtwork -->|no| SpotifyUnavailableFallback
+  ProfessionalPolicy --> NoLanyardCallAndWorker404
+  PersonalOrHybridHome --> SessionAvailability
+  SessionAvailability -->|disabled or no consented ID| NeutralNowFallback
+  SessionAvailability -->|configured| WorkerTimedLanyardCall
+  WorkerTimedLanyardCall --> ValidPayload
+  ValidPayload -->|no or request failure| NeutralNowFallback
+  ValidPayload -->|yes| ObservedDiscordStatusAndGame
+  ValidPayload --> ActiveSpotifyTrackAndSafeArtwork
+  ActiveSpotifyTrackAndSafeArtwork -->|yes| TrackAndRealAlbumCover
+  ActiveSpotifyTrackAndSafeArtwork -->|no| OmitInventedMusic

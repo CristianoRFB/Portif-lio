@@ -1,10 +1,12 @@
 stateDiagram-v2
   [*] --> Locked
-  Locked --> ChallengeShown: policy permits gate
-  ChallengeShown --> ControlsUnavailable: verifier incomplete; disable answer controls
-  ControlsUnavailable --> Locked: dialog closed
-  ChallengeShown --> Validating: configured verifier; submit answer
-  Validating --> Locked: mismatch or invalid scope
-  Validating --> Granted: digest matches
-  Granted --> Open: same resource and challenge
-  Open --> [*]: session ends or store clears
+  Locked --> GateShown: eligible LOCK resource
+  GateShown --> Unavailable: missing Secrets or session API
+  Unavailable --> Locked: close
+  GateShown --> Validating: candidate submitted
+  Validating --> Locked: invalid origin, source, candidate or configuration
+  Validating --> ResourceCookie: server verifies exact challenge
+  ResourceCookie --> OpenEligibleResource: valid signature and current policy permits
+  ResourceCookie --> Hidden404: current policy HIDDEN
+  OpenEligibleResource --> Locked: cookie expired, cleared or invalidated
+  Hidden404 --> ResourceCookie: public context changed; no global unlock

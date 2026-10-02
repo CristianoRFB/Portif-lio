@@ -1,5 +1,13 @@
 flowchart TD
-  StaticFirstRender --> ProfessionalPolicy --> GitHubPublicAPI --> TimeoutAndCache --> StaticFallback
-  StaticFirstRender --> PersonalOrHybridPolicy --> LanyardOptional --> NoIDGuard --> UnavailableFallback
-  NoPrivateToken -. rule .-> GitHubPublicAPI
-  NoPrivateToken -. rule .-> LanyardOptional
+  StaticFirstRender --> PolicyIntegrationIntent
+  PolicyIntegrationIntent --> GitHubAccessCheck
+  GitHubAccessCheck -->|OPEN or verified GitHub grant| WorkerGitHubProxy
+  WorkerGitHubProxy --> PublicProfileCuratedReposAndEvents
+  PublicProfileCuratedReposAndEvents --> NormalizedEnrichment
+  PolicyIntegrationIntent --> OptionalLanyardAvailability
+  OptionalLanyardAvailability -->|configured social context| WorkerLanyardProxy --> RealPresenceTrackAndArtwork
+  OptionalLanyardAvailability -->|disabled| NeutralFallback
+  WorkerGitHubProxy -->|timeout or error| NeutralFallback
+  WorkerLanyardProxy -->|timeout or invalid| NeutralFallback
+  OptionalD1Config --> CounterAndContactAPI
+  NoPrivateClientToken --> WorkerGitHubProxy

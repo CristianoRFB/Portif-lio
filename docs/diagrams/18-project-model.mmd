@@ -1,12 +1,31 @@
 classDiagram
-  class Project {
+  class CuratedProject {
     slug
     title
+    category
     description
     language
-    url
-    homepage
-    updatedAt
+    technologies
+    featured
+    caseStudy
   }
-  class PublicRepository { name html_url description language }
-  PublicRepository ..> Project : normalized fields
+  class CaseStudy {
+    problem
+    solution
+    features
+    status
+  }
+  class WorkerProjectEvidence {
+    repository
+    url
+    sourceEvidence
+  }
+  class PublicRepository {
+    full_name
+    description
+    language
+    updated_at
+  }
+  CuratedProject --> CaseStudy
+  CuratedProject --> WorkerProjectEvidence : matching slug
+  PublicRepository ..> CuratedProject : enrich curated match only

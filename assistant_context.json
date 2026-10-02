@@ -1,28 +1,34 @@
 {
-  "project_name": "svetkeseven.github.io",
+  "project_name": "SVETKESEVEN V3 / Portif-lio",
   "owner": "CristianoRFB",
   "created_by": "assistant",
   "date_created": "2025-12-02T00:00:00Z",
-  "description": "Site estático SVETKESEVEN V2. Este arquivo preserva histórico V1 e aponta os dados atuais para a arquitetura e auditorias versionadas.",
+  "description": "Frontend estático e arquitetura modular preservada da V2; redesign V3 e APIs Cloudflare no Worker portif-lio. Histórico V1/V2 não prova estado corrente.",
   "important_files": {
-    "entry": "index.html — shell estático e rotas do site",
-    "policies": "scripts/v2/data.mjs — source of truth executável das audiências, permissões e recursos",
-    "application": "scripts/v2/app.mjs — renderização e interação",
-    "architecture": "docs/00-source-of-truth/ — decisões e invariantes da V2",
-    "legacy_links": "docs/validation/legacy-link-inventory.json — classificação das 30 âncoras antigas",
-    "diagrams": "docs/diagrams/ — 36 fluxos Mermaid",
-    "tests": "tests/architecture.test.mjs — testes de políticas, desafios, links e integrações"
+    "entry": "index.html — shell, rotas hash e metadata Cloudflare",
+    "policies": "scripts/v2/data.mjs — fontes/policies/catálogo comum; worker/policy.mjs — parity de fronteira",
+    "application": "scripts/v2/app.mjs e css/v2.css — apresentação/interação V3",
+    "professional_content": "worker/content/professional.mjs — identidade/destinos/fontes públicos fora do payload comum",
+    "curation": "scripts/v2/content/projects.mjs — cases neutros e curadoria real",
+    "edge": "worker/index.mjs, worker/security.mjs, wrangler.jsonc — APIs/Secrets/cookies/assets",
+    "architecture": "docs/00-source-of-truth e docs/architecture/cloudflare.md — regras e deploy reproduzível",
+    "legacy_links": "docs/validation/legacy-link-inventory.json — 30 ocorrências históricas",
+    "diagrams": "docs/diagrams — 36 fontes Mermaid; nº30 Cloudflare",
+    "validation": "docs/validation/v3-requirements-checklist.md — 30 seções e gates de evidência",
+    "tests": "tests/architecture.test.mjs; tests/edge.test.mjs; tests/content.test.mjs — cobertura corrente"
   },
   "conventions": {
     "html_encoding": "utf-8",
     "external_links": "Usar apenas destinos HTTPS verificados/cadastrados; nunca inventar URL para placeholder.",
     "permissions": "Manter PERSONAL, HYBRID e PROFESSIONAL centralizadas em scripts/v2/data.mjs; não espalhar checks de origem pela UI.",
-    "challenges": "Nunca armazenar respostas plaintext. Sem verifier com salt e digest, a interface fica fail-closed e desabilitada.",
+    "challenges": "Worker/Secrets; candidato não salvo/logado; cookies assinados HttpOnly de resource/challenge. Fail-closed sem configuração. Browser storage não concede autoridade.",
     "integrations": "Falha externa deve usar fallback local e nunca bloquear o primeiro render.",
-    "audit": "Usar docs/00-source-of-truth/ e docs/validation/ como referência corrente; o histórico V1 abaixo não descreve a UI V2."
+    "audit": "Resultados V1/V2 históricos; preencher testes/runtime/deploy V3 só após evidência corrente. SOT editada manualmente.",
+    "privacy": "EntrySource é contexto público, não auth. HIDDEN omitido. Conteúdo profissional fora da carga comum; endpoint profissional continua público externamente.",
+    "deployment": "Cloudflare Worker portif-lio, static-first. Build allowlist e SHA/digest; validar URL pública contra commit final."
   },
   "link_mappings": {
-    "authoritative_catalog": "scripts/v2/data.mjs:RESOURCE_CATALOG",
+    "authoritative_catalog": "scripts/v2/data.mjs:RESOURCE_CATALOG para comuns; worker/content/professional.mjs:resources para destinos profissionais",
     "legacy_classification": "docs/validation/legacy-link-inventory.json",
     "historical_mapping": "legacy_v1_link_mappings",
     "tiktok_conflict": "A URL do HTML antigo permanece ativa; o mapeamento alternativo histórico está marcado UNKNOWN e não deve ser ativado sem confirmação."
@@ -342,9 +348,65 @@
       ],
       "description": "Segunda passada final local: correções de UI, bio/cache, gate fail-closed, conteúdo visitante, documentação e auditoria; 23/23 testes; sem publicação.",
       "agent": "Codex"
+    },
+    {
+      "date": "2026-10-02",
+      "files_changed": [
+        "ASSISTANT_CONTEXT.md",
+        "docs/00-source-of-truth/00-contexto-geral.txt",
+        "docs/00-source-of-truth/03-challenges.txt",
+        "docs/00-source-of-truth/05-conteudo.txt",
+        "docs/00-source-of-truth/06-motion-system.txt",
+        "docs/00-source-of-truth/08-seguranca-privacidade.txt",
+        "docs/00-source-of-truth/09-integracoes.txt",
+        "docs/architecture/cloudflare.md",
+        "docs/architecture/diagram-index.md",
+        "docs/architecture/implementation-plan.md",
+        "docs/architecture/migration-plan.md",
+        "docs/architecture/proposed-final-structure.md",
+        "docs/diagrams/01-master-architecture.mmd",
+        "docs/diagrams/06-personal-use-cases.mmd",
+        "docs/diagrams/07-instagram-hybrid-use-cases.mmd",
+        "docs/diagrams/08-professional-use-cases.mmd",
+        "docs/diagrams/09-challenge-use-cases.mmd",
+        "docs/diagrams/10-challenge-sequence.mmd",
+        "docs/diagrams/12-unlock-state-machine.mmd",
+        "docs/diagrams/14-content-resolver.mmd",
+        "docs/diagrams/15-component-architecture.mmd",
+        "docs/diagrams/16-frontend-module-architecture.mmd",
+        "docs/diagrams/17-content-data-model.mmd",
+        "docs/diagrams/18-project-model.mmd",
+        "docs/diagrams/19-link-model.mmd",
+        "docs/diagrams/20-integration-architecture.mmd",
+        "docs/diagrams/21-lanyard-discord-spotify-flow.mmd",
+        "docs/diagrams/22-github-integration-flow.mmd",
+        "docs/diagrams/23-counter-integration-flow.mmd",
+        "docs/diagrams/28-security-boundary.mmd",
+        "docs/diagrams/29-privacy-identity-separation.mmd",
+        "docs/diagrams/30-cloudflare-worker-deployment.mmd",
+        "docs/diagrams/30-github-pages-deployment.mmd",
+        "docs/diagrams/31-ui-access-gate-flow.mmd",
+        "docs/diagrams/33-external-api-failure-fallback.mmd",
+        "docs/diagrams/34-project-detail-flow.mmd",
+        "docs/diagrams/35-agora-component-flow.mmd",
+        "docs/diagrams/36-master-relationship-map.mmd",
+        "docs/validation/architecture-conflicts.md",
+        "docs/validation/diagram-audit.md",
+        "docs/validation/integration-audit.md",
+        "docs/validation/performance-plan.md",
+        "docs/validation/repository-audit.md",
+        "docs/validation/security-privacy-audit.md",
+        "docs/validation/traceability-matrix.md",
+        "docs/validation/v3-requirements-checklist.md",
+        "privacy.html",
+        "README.md",
+        "VERSION.md"
+      ],
+      "description": "Audita TXT V3, documentos canônicos/36 diagramas; atualiza Cloudflare/challenges/curadoria/privacy; checklist conserva30 requisitos e evidência pendente. Não certifica teste/deploy não observado.",
+      "agent": "Codex v3_docs"
     }
   ],
-  "conversation_summary": "Estado atual: SVETKESEVEN V2 é uma experiência estática com fontes DIRECT/DISCORD/TIKTOK sob PERSONAL, Instagram HYBRID e PROFESSIONAL separado. Policies e challenges estão centralizados. A segunda auditoria local encontrou e corrigiu texto técnico/placeholder, descrição de projeto ausente, bio cacheada com separador final e estado de gate. 36 Mermaid foram revisados, 30 anchors legados classificados, 23 testes aprovados. Lanyard/Spotify, YouTube API e Counter permanecem inativos por falta de configuração; nenhuma alteração remota foi feita. Para detalhes atuais consulte current_v2_audit e docs/validation.",
+  "conversation_summary": "V3 em implementação: arquitetura V2 preservada, redesign das três audiências, Worker Static Assets/challenges server-side e curadoria real. Documentos Cloudflare/SOT/36 Mermaid auditados e atualizados; testes/visual/publicação finais exigem evidência corrente, ainda não certificados pelo contexto.",
   "full_conversation_log": {
     "date_collected": "2025-12-02T12:00:00Z",
     "entries": [
@@ -414,7 +476,7 @@
   "update_script": "scripts/update_assistant_context.py",
   "final_conversation_summary_v2": {
     "date": "2026-10-01T22:22:37.275Z",
-    "status": "CURRENT_LOCAL_SECOND_PASS",
+    "status": "HISTORICAL_V2_SECOND_PASS",
     "authoritative_sources": [
       "docs/00-source-of-truth/",
       "scripts/v2/data.mjs",
@@ -438,7 +500,8 @@
       "Texto técnico removido dos estados de visitante.",
       "Gate fail-closed desativa formulário sem verifier.",
       "Versão do import do app incrementada para invalidar módulo local anterior."
-    ]
+    ],
+    "describes_version": "V2 antes da V3; não prova runtime/publicação atuais"
   },
   "legacy_v1_project_name": "littlelink",
   "legacy_v1_important_files": {
@@ -613,7 +676,7 @@
   },
   "current_v2_audit": {
     "date": "2026-10-01T22:22:37.275Z",
-    "status": "CURRENT_LOCAL_SECOND_PASS",
+    "status": "HISTORICAL_V2_SECOND_PASS",
     "authoritative_sources": [
       "docs/00-source-of-truth/",
       "scripts/v2/data.mjs",
@@ -637,6 +700,33 @@
       "Texto técnico removido dos estados de visitante.",
       "Gate fail-closed desativa formulário sem verifier.",
       "Versão do import do app incrementada para invalidar módulo local anterior."
-    ]
+    ],
+    "describes_version": "V2 antes da V3; não prova runtime/publicação atuais"
+  },
+  "repository": "https://github.com/CristianoRFB/Portif-lio",
+  "production_url": "https://portif-lio.acai-mais-sabor.workers.dev/",
+  "current_v3_work": {
+    "date": "2026-10-02",
+    "status": "IN_PROGRESS",
+    "authoritative_sources": [
+      "PROMPT_CODEX_SVETKESEVEN_V3_CLOUDFLARE.txt",
+      "docs/00-source-of-truth",
+      "scripts/v2",
+      "worker",
+      "wrangler.jsonc",
+      "docs/validation/v3-requirements-checklist.md"
+    ],
+    "production": "https://portif-lio.acai-mais-sabor.workers.dev/",
+    "policies": "Matriz PERSONAL/HYBRID/PROFESSIONAL preservada; DIRECT/DISCORD/TIKTOK distintos.",
+    "challenges": "POST Worker; Secrets ausentes fail-closed; HttpOnly resource/challenge cookies de1800s; current policy verificada; sem autoridade local.",
+    "curation": [
+      "Sistema de Banca",
+      "Açaí Mais Sabor",
+      "LearnMathK / Kei Study",
+      "Landing page clínica"
+    ],
+    "documentation": "11 SOT revisados;36 Mermaid abertos; edge/curadoria atualizados;4 motion/responsive diagramas aguardam fonte final.",
+    "validation": "Não certificado ainda. Consultar checklist/relatórios; resultados históricos V2 não reaproveitados.",
+    "publication": "Deploy V3 ainda não certificado; exigir SHA final e URL aberta."
   }
 }

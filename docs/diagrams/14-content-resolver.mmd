@@ -1,9 +1,13 @@
 flowchart TD
-  Audience --> VariantCheck
-  VariantCheck -->|PERSONAL| PersonalIdentityAndMedia
-  VariantCheck -->|HYBRID| HybridCopy
-  VariantCheck -->|PROFESSIONAL| PublicGitHubFields
-  PublicGitHubFields --> APIResult -->|failure| StaticFallback
-  PersonalIdentityAndMedia --> EscapedUI
-  HybridCopy --> EscapedUI
-  StaticFallback --> EscapedUI
+  AudiencePolicy --> ContentResolver
+  ContentResolver -->|PERSONAL| PersonalIdentityEditorialArt
+  ContentResolver -->|HYBRID| PersonalIdentityTechnicalComposition
+  ContentResolver -->|PROFESSIONAL| ProfessionalContentEndpoint
+  ProfessionalContentEndpoint -->|available| PublicProfessionalProfileAndDestinations
+  ProfessionalContentEndpoint -->|failure| NeutralProfessionalFallback
+  CuratedPublicCases --> ContentResolver
+  OptionalAllowedProvider --> ValidateRemoteData --> ContentResolver
+  PersonalIdentityEditorialArt --> EscapedUI
+  PersonalIdentityTechnicalComposition --> EscapedUI
+  PublicProfessionalProfileAndDestinations --> EscapedUI
+  NeutralProfessionalFallback --> EscapedUI

@@ -1,8 +1,12 @@
-DESAFIOS E CONCESSÕES
+DESAFIOS E CONCESSÕES — V3
 
-CHALLENGE_GITHUB: pergunta “Qual o meu terceiro nome?”; recurso concedido: somente GitHub; policies PERSONAL e HYBRID.
-CHALLENGE_DISCORD_INSTAGRAM: pergunta “Qual o ponto da carne que eu mais gosto?”; recurso concedido: somente Discord; policy HYBRID.
+CHALLENGE_GITHUB: pergunta “Qual o meu terceiro nome?”; somente GitHub; policies PERSONAL e HYBRID.
+CHALLENGE_DISCORD_INSTAGRAM: pergunta “Qual o ponto da carne que eu mais gosto?”; somente Discord; policy HYBRID.
 
-Nenhuma resposta foi fornecida/configurada nesta implementação. Salt e digest permanecem vazios; a validação falha de forma fechada. Enquanto o verifier não estiver completo, a pergunta aparece, a interface informa que a verificação está indisponível e mantém resposta/envio desativados. Não inserir respostas em HTML, JavaScript, testes de produção, docs ou histórico Git. Teste positivo usa exclusivamente fixture sintética.
+Validação no Worker por POST /api/challenge/github e POST /api/challenge/discord. Frontend envia candidato para a origem atual e nunca contém resposta, salt/digest privado ou chave de assinatura. Não registrar candidato em logs, documentação, relatório, HTML, testes de produção ou histórico Git. Testes positivos usam fixtures sintéticas.
 
-Entrada normalizada: NFC, trim e minúsculas pt-BR; SHA-256 de salt + entrada. Isto é barreira casual client-side, não controle seguro contra inspeção do cliente. Grants ficam em sessionStorage, com fallback em memória, e são isolados por resourceId + challengeId.
+Normalização preservada: Unicode NFC, trim, minúsculas pt-BR; pontuação e espaços internos continuam significativos. Verificadores e assinatura são configuração privada por Secrets. Ausência de configuração necessária falha fechada; jamais gera grant.
+
+Após sucesso, cookie assinado HttpOnly com escopo de recurso e challenge. Worker revalida assinatura, escopo, expiração e policy corrente em cada acesso. GitHub não libera Discord; Discord não libera GitHub; não existe unlockAll. Estado retornado ao frontend é reflexo da decisão do servidor, sem autoridade de sessionStorage/localStorage.
+
+Source e policy solicitadas não demonstram identidade. São gates de conveniência; links públicos e rota Professional continuam públicos. Não prometer impedir descoberta de informação disponível externamente.

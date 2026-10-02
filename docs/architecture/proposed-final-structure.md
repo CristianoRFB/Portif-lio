@@ -1,24 +1,28 @@
-# Estrutura final proposta e aplicada
+# Estrutura V3
 
 ```text
-index.html                 shell estático acessível e metadados
-privacy.html               política em português
-css/                       reset legado e v2.css para a aplicação atual
-images/social/             assets entregues pelo usuário
-scripts/v2/
-  app.mjs                   UI e composição de módulos
-  data.mjs                  catálogo central, fontes e policies
-  access-router.mjs         contexto da entrada e rotas hash
+index.html                  shell acessível e metadata Cloudflare
+privacy.html                privacidade alinhada ao Worker
+css/                        reset e CSS da apresentação V3
+images/social/              GIF banner, avatar e recortes pessoais distintos
+scripts/v2/                 arquitetura preservada da V2
+  app.mjs                   UI editorial e interações
+  data.mjs                  fontes, policies e catálogo público comum
+  access-router.mjs         contexto de entrada e rotas hash
   permission-engine.mjs     OPEN / LOCK / HIDDEN
-  navigation-resolver.mjs  páginas permitidas
-  content-resolver.mjs     identidade, conteúdo, projetos
-  challenge-manager.mjs    verificação client-side fail-closed
-  unlock-store.mjs          grants de sessão com escopo
-  motion-manager.mjs        perfil por audience/ambiente
-  performance-manager.mjs  tier e degradação
-  integrations/             GitHub público e Lanyard
-docs/                       source of truth, arquitetura, 36 diagramas, QA
-tests/                      invariantes executáveis
+  navigation-resolver.mjs   páginas permitidas
+  content-resolver.mjs      variantes e projetos curados
+  challenge-manager.mjs     cliente da API; nenhuma verificação privada
+  unlock-store.mjs          reflexo de grants do servidor, sem autoridade local
+  motion-manager.mjs        efeitos por policy/capacidade
+  performance-manager.mjs   tier e degradação
+  integrations/             providers com timeout/cache/fallback
+worker/                     verificação e APIs no edge
+wrangler.jsonc              Worker existente, static assets e config pública
+docs/                       regras, arquitetura, 36 diagramas e evidência
+tests/                      invariantes e fronteiras client/server
 ```
 
-É uma evolução modular dentro da stack existente. Vite/React/TypeScript não foram adicionados: a auditoria encontrou um site estático pequeno servido diretamente pelo Pages, e nenhuma necessidade que justifique build ou framework.
+Frontend estático continua ES modules; edge existe para controles que requerem servidor. Configuração exata e comandos em [Cloudflare](cloudflare.md). Secrets não integram a estrutura versionada.
+
+CSS/efeitos legados só podem sair depois de conferir referências. Arquivos históricos LittleLink não definem a interface V3 nem são automaticamente assets de produção.

@@ -1,3 +1,5 @@
+import { CURATED_PROJECTS } from "./content/projects.mjs";
+
 const OPEN = "OPEN";
 const LOCK = "LOCK";
 const HIDDEN = "HIDDEN";
@@ -110,9 +112,9 @@ export const NAV_ITEMS = Object.freeze({
 
 export const RESOURCE_CATALOG = Object.freeze({
   bluesky: { id: "bluesky", name: "Bluesky", platform: "bluesky", href: "https://bsky.app/profile/did:plc:rdedejocimir7ubc5to5siu2", category: "social", featured: false, dynamicIntegration: null },
-  github: { id: "github", name: "GitHub", platform: "github", href: "https://github.com/CristianoRFB", category: "code", featured: true, dynamicIntegration: "github-public" },
+  github: { id: "github", name: "GitHub", platform: "github", href: null, category: "code", featured: true, dynamicIntegration: "github-public" },
   instagram: { id: "instagram", name: "Instagram", platform: "instagram", href: null, category: "social", featured: true, dynamicIntegration: null },
-  linkedin: { id: "linkedin", name: "LinkedIn", platform: "linkedin", href: "https://www.linkedin.com/in/cristiano-ronaldo-38022033b/", category: "professional", featured: true, dynamicIntegration: null },
+  linkedin: { id: "linkedin", name: "LinkedIn", platform: "linkedin", href: null, category: "professional", featured: true, dynamicIntegration: "professional-links" },
   pinterest: { id: "pinterest", name: "Pinterest", platform: "pinterest", href: "https://br.pinterest.com/crisfbueno10/", category: "social", featured: false, dynamicIntegration: null },
   spotify: { id: "spotify", name: "Spotify", platform: "spotify", href: "https://open.spotify.com/user/31cmfte4hzafqchjxmwl5wey7qci", category: "music", featured: true, dynamicIntegration: "lanyard-spotify" },
   steam: { id: "steam", name: "Steam", platform: "steam", href: "https://steamcommunity.com/profiles/76561199849309966", category: "games", featured: true, dynamicIntegration: null },
@@ -132,63 +134,7 @@ export const SOCIAL_MEDIA = Object.freeze([
   { id: "portrait", src: "images/social/visuals/portrait.webp", alt: "Retrato anime monocromático de frente", label: "Retrato" },
 ]);
 
-export const STATIC_PROJECTS = Object.freeze([
-  {
-    slug: "sistema-de-banca",
-    title: "Sistema de Banca",
-    url: "https://github.com/CristianoRFB/sistema-de-banca",
-    description: "",
-    language: "TypeScript",
-    featured: true,
-  },
-  {
-    slug: "acaiteria",
-    title: "Acaiteria",
-    url: "https://github.com/CristianoRFB/Acaiteria",
-    description: "",
-    language: "TypeScript",
-    featured: true,
-  },
-  {
-    slug: "portifolio-integrado",
-    title: "Portfólio Integrado",
-    url: "https://github.com/CristianoRFB/Portifolio-Integrado.",
-    description: "Plataforma pessoal e profissional unificada para apresentar trajetória, projetos e atividades, com integrações opcionais.",
-    language: "",
-    featured: true,
-  },
-  {
-    slug: "portifolio-fatec",
-    title: "Portfólio Fatec",
-    url: "https://github.com/CristianoRFB/Portifolio-Fatec",
-    description: "Portfólio da Fatec.",
-    language: "TypeScript",
-    featured: false,
-  },
-  {
-    slug: "landing-page-clinica-estetica",
-    title: "Landing page para clínica de estética",
-    url: "https://github.com/CristianoRFB/landing-page-clinica-estetica",
-    description: "Landing page responsiva para clínica de estética, desenvolvida com foco em performance, SEO e experiência do usuário.",
-    language: "CSS",
-    featured: false,
-  },
-  {
-    slug: "portif-lio-dublagem",
-    title: "Portfólio de Dublagem",
-    url: "https://github.com/CristianoRFB/Portif-lio-Dublagem",
-    description: "Site para demonstrar um portfólio de dublagem e meios de contato.",
-    language: "CSS",
-    featured: false,
-  },
-]);
-
-export const PROFESSIONAL_PROFILE = Object.freeze({
-  login: "CristianoRFB",
-  fallbackName: "Cristiano Ronaldo Ferreira Bueno",
-  fallbackBio: "Cursando Superior, ADS na Fatec | Técnico em ADS",
-  avatarUrl: "https://avatars.githubusercontent.com/u/198788328?v=4",
-});
+export const STATIC_PROJECTS = CURATED_PROJECTS;
 
 export const LANYARD_CONFIG = Object.freeze({
   userId: "",

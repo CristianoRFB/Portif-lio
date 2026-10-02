@@ -1,6 +1,11 @@
 flowchart TD
-  ProfessionalContext --> ReadFreshSessionCache
-  ReadFreshSessionCache -->|hit| RenderPublicData
-  ReadFreshSessionCache -->|miss| GitHubRequestWithTimeout --> ValidResponse
-  ValidResponse -->|yes| NormalizeAndCache --> RenderPublicData
-  ValidResponse -->|no| StaticProfileAndProjectFallback --> RenderPublicData
+  CurrentPolicy --> GitHubAccess
+  GitHubAccess -->|LOCK without valid grant| StaticCuratedProjectFallback
+  GitHubAccess -->|OPEN or verified grant| SameOriginGitHubProvider
+  SameOriginGitHubProvider --> WorkerLimiterAndCache
+  WorkerLimiterAndCache -->|fresh hit| SafePublicEnrichment
+  WorkerLimiterAndCache -->|miss| TimedPublicProfileReposEvents
+  TimedPublicProfileReposEvents -->|success| CuratedRepositoryMatch
+  CuratedRepositoryMatch --> NormalizedProfileAndCuratedProjects
+  NormalizedProfileAndCuratedProjects --> RealAllowedRecentEvent --> SafePublicEnrichment
+  TimedPublicProfileReposEvents -->|failure| StaticCuratedProjectFallback

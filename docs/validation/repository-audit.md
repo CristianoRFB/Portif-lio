@@ -1,31 +1,21 @@
 # Auditoria do repositório
 
-## Baseline
+## Baseline V3 observado
 
-- Raiz: `svetkeseven.github.io`, branch local `main`, remoto `https://github.com/svetkeseven/svetkeseven.github.io.git`.
-- GitHub CLI autenticado como `CristianoRFB`; GitHub API informou viewer permission `READ`; dry-run de envio para branch remota foi rejeitado com HTTP 403 (“Permission denied”). Histórico com autoria CristianoRFB não concede permissão atual.
-- GitHub Pages: estado reportado `built`, origem `main`/raiz, URL `https://svetkeseven.github.io/` antes desta alteração local.
-- Clone limpo antes da implementação. Alterações anteriores desta tarefa eram apenas novos arquivos de testes, módulos e imagens.
-- Stack: HTML/CSS/JavaScript vanilla (LittleLink customizado); nenhuma package manifest, build, framework, lint ou suíte preexistente. Node v24.19.0 disponível; `node --check` funciona. O runner `node --test` não iniciou por `spawn EPERM` neste ambiente; executar o arquivo de testes diretamente é suportado.
-- `VERSION.md` mantém o histórico upstream do LittleLink (v3.7.0); não representa a versão semântica da experiência V2.
+Em 2026-10-02, a branch local `main` parte de `9840ea6` (`SVETKESEVEN V2 - arquitetura, interfaces, policies e documentacao`). O remoto principal é `https://github.com/CristianoRFB/Portif-lio.git`; `old-origin` conserva o endereço do repositório GitHub Pages legado. O status estava limpo antes desta rodada, segundo a inspeção inicial; mudanças V3 ficam no mesmo projeto.
 
-## Arquitetura encontrada e escolhida
+Stack: HTML/CSS/JavaScript ES modules. A V3 conserva router/policies/resolvers, evolui a interface e acrescenta Worker Static Assets. Produção conhecida: https://portif-lio.acai-mais-sabor.workers.dev/. Permissões, testes e deploy atuais devem ser provados com saídas novas; não reutilizar a restrição READ do remoto antigo para descrever o novo.
 
-Uma página estática na raiz, centenas de SVGs/fontes e scripts de efeitos legado. Site Pages não exige build. A solução conserva deploy estático e extrai políticas para módulos `scripts/v2`; não copia uma arquitetura SPA sugerida pelo prompt sem necessidade.
+## Conteúdo legado
 
-## Achados de conteúdo
+O inventário preserva 30 ocorrências do HTML anterior ao shell V2: nove hrefs HTTPS e 21 `#`, inclusive duplicatas. Classificação histórica e disponibilidade HTTP são campos diferentes. A URL estar no arquivo não prova que abre agora.
 
-Auditoria do HTML anterior: 30 anchors; 9 continham URL HTTPS e 21 eram `#`. O inventário identifica cada ocorrência, inclusive duplicatas. “URL presente” não confirma status HTTP no navegador.
+## Evidência histórica V2
 
-## Estado deste trabalho
+As duas passadas anteriores registraram 23 testes, revisão manual dos 36 Mermaid e inspeção local a 360/390/768/1280/1440. Esses registros descrevem V2, não validam redesign, Worker, grants, publicação ou mobile V3.
 
-Os arquivos de V2 são locais e ainda não publicados. A validação histórica de acesso remoto permanece a evidência citada no baseline; a segunda passada não tentou autenticação, push, PR ou alteração remota. Nenhuma publicação ocorreu.
+## Auditoria corrente
 
-## Segunda passada
+As fontes abertas nesta V3 incluem todos os 11 documentos canônicos, os 36 diagramas, inventário, README/contexto, módulos centrais, providers e suíte arquitetural. Contradições corrigidas na documentação: GitHub Pages como produção; falta de backend; verifier client-side e grant em sessionStorage; catálogo automático de repositórios; avatar como fallback de banner; Counter/Contact como inexistentes; AGORA sem possibilidade de GitHub recente.
 
-- Foram revisitados source-of-truth, aplicação, 36 diagramas, inventário dos 30 anchors legados, integrações, privacidade, assets e navegação.
-- Preview local inspecionado em 360, 390, 768, 1280 e 1440 px; a cobertura visual e seus limites estão em `performance-plan.md`.
-- Correções confirmadas: omitida descrição ausente de projeto; removidos textos técnicos de fallback; bio GitHub limpa inclusive quando vem do cache; gate sem verifier desativa entrada/envio e continua LOCK; documentos V1 no `assistant_context.json` passaram a ser identificados como históricos.
-- `node tests/architecture.test.mjs`: 23/23 após a segunda passada.
-- `node --check` foi executado em todos os `.js`/`.mjs` sob `scripts/v2`; `git diff --check` terminou sem erro. Os avisos de conversão LF/CRLF são apenas informativos.
-- A implementação segue local e sem commit; APIs externas não foram publicadas nem tratadas como validadas pela suíte.
+Resultados executados da V3, sua data e limites devem ficar em [checklist](v3-requirements-checklist.md), [integrações](integration-audit.md), [performance/visual](performance-plan.md) e [privacidade](security-privacy-audit.md). Nenhuma declaração neste arquivo substitui abertura do deploy.

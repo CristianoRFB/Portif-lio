@@ -8,9 +8,23 @@ classDiagram
   class AudiencePolicy {
     id
     identityVariant
+    homeVariant
     navigation
     resources
+    integrations
+    motionProfile
   }
-  class Resource { id name href availability }
+  class PublicEditorialProject {
+    slug
+    title
+    technologies
+    caseStudy
+  }
+  class WorkerProfessionalContent {
+    profile
+    resources
+    projects
+  }
   EntrySource --> AudiencePolicy
-  AudiencePolicy --> Resource
+  AudiencePolicy --> PublicEditorialProject
+  AudiencePolicy --> WorkerProfessionalContent : explicit public professional context

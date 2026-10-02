@@ -1,6 +1,21 @@
 flowchart LR
-  Browser --> PublicGitHubAndOptionalLanyard
-  Browser --> LocalThemeAndScopedSessionGrant
-  Browser --> EscapedTextAndHTTPSURLs
-  NoPrivateTokensOrAnswers -. invariant .-> Browser
-  NoBackendOrPrivateStore -. architecture .-> Browser
+  subgraph PublicBrowser
+    StaticUI
+    PublicQuestionsAndThemeCache
+    NoGrantAuthorityInStorage
+  end
+  subgraph CloudflareEdge
+    CanonicalPolicyCheck
+    ChallengeVerifier
+    ResourceResolver
+    PrivateSecrets
+    OptionalD1
+  end
+  StaticUI -->|same-origin bounded request| CanonicalPolicyCheck
+  CanonicalPolicyCheck --> ChallengeVerifier
+  PrivateSecrets --> ChallengeVerifier
+  ChallengeVerifier -->|signed HttpOnly cookie| StaticUI
+  CanonicalPolicyCheck --> ResourceResolver
+  ResourceResolver --> SignatureExpiryResourceChallengeCheck
+  CanonicalPolicyCheck --> OptionalD1
+  PublicProfessionalEndpoint --> PublicExternallyNotAuthentication

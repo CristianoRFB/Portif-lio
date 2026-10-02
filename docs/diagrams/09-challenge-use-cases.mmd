@@ -1,7 +1,12 @@
 flowchart TD
-  SelectLockedResource --> CheckAudienceAndScope --> Challenge
-  Challenge --> ConfiguredVerifierForOneResource
-  ConfiguredVerifierForOneResource -->|no| FailClosed
-  ConfiguredVerifierForOneResource -->|yes| NormalizeAndHash --> CompareDigest
-  CompareDigest -->|match| GrantExactResource
-  CompareDigest -->|mismatch| FailClosed
+  SelectLockedResource --> CanonicalChallengeAndSourceCheck
+  CanonicalChallengeAndSourceCheck --> ChallengeAPI
+  ChallengeAPI --> SameOriginPayloadAndRateLimit
+  SameOriginPayloadAndRateLimit --> SecretsConfigured
+  SecretsConfigured -->|no| FailClosed
+  SecretsConfigured -->|yes| NormalizeNFCTrimPtBRLower --> ComparePrivateDigest
+  ComparePrivateDigest -->|mismatch or error| FailClosed
+  ComparePrivateDigest -->|match| SignedExactResourceChallengeCookie
+  SignedExactResourceChallengeCookie --> CurrentPolicyAndDestinationCheck
+  CurrentPolicyAndDestinationCheck -->|HIDDEN| NoResource404
+  CurrentPolicyAndDestinationCheck -->|eligible| ExactResourceOnly

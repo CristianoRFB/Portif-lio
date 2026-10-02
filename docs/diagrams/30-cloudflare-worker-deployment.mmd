@@ -1,0 +1,12 @@
+flowchart TD
+  SourceAndV3Docs --> TestsSyntaxDiffAndVisualChecks
+  TestsSyntaxDiffAndVisualChecks --> FinalCommit --> PushCristianoRFBPortifLio
+  FinalCommit --> AllowlistedStaticBuild
+  AllowlistedStaticBuild --> DistAssetsAndBuildInfo
+  WorkerSourceAndSecretsConfig --> WranglerExistingPortifLio
+  DistAssetsAndBuildInfo --> WranglerExistingPortifLio
+  WranglerExistingPortifLio --> CloudflareDeploy
+  CloudflareDeploy --> OpenPublicWorkersDevURL
+  OpenPublicWorkersDevURL --> VerifyServedSHAAssetDigestRoutesConsoleAndResponsiveUI
+  HumanAuthRequired --> OfficialAuthorizationWait
+  OfficialAuthorizationWait --> WranglerExistingPortifLio

@@ -1,7 +1,11 @@
-CONTENT RESOLVER
+CONTENT RESOLVER — V3
 
-Personal usa identidade “7 / Zvekt7” e conteúdo pessoal. Instagram usa variante híbrida pessoal/técnica. Professional usa nome, bio, avatar e projetos públicos do GitHub, com fallback estático baseado no perfil público. O currículo continua OPEN como página: mostra apenas bio, projetos e tecnologias detectadas nos repositórios, sem fingir existir um PDF. Dados remotos são tratados como texto e escapados antes de renderizar.
+PERSONAL usa “7 / Zvekt7”, arte e conteúdo pessoal. HYBRID mantém identidade pessoal e dá mais peso ao trabalho técnico. PROFESSIONAL usa dados profissionais públicos confirmados; não monta anime, redes gamer, Discord/Spotify ou mídia pessoal.
 
-Projetos estáticos de fallback refletem metadados públicos observados nos repositórios do perfil CristianoRFB; descrição, linguagem e URLs só aparecem quando observadas. Não atribuir nível técnico, métricas, atividade ou depoimentos não comprovados.
+Projetos vêm de curadoria explícita de repositórios reais. API pode enriquecer projetos selecionados, nunca transformar todos os repos públicos em portfólio profissional. Mostrar somente descrição, linguagem, funcionalidades e URLs sustentadas por fontes. Case study omite problema, participação, resultado ou métricas quando não comprovados. Tecnologias observadas não equivalem a nível de domínio certificado.
 
-Assets: ícone/GIF e galeria são pessoais/híbridos apenas. A foto de perfil do GitHub é reservada ao contexto Professional. Spotify usa capa real da faixa ativa quando fornecida pela integração; sem atividade, mostrar estado indisponível com ícone Spotify. Recursos OPEN sem URL HTTPS segura não geram cards inertes; aparecem quando o destino é cadastrado.
+Currículo PROFESSIONAL é página OPEN; sem PDF real, omitir download. Dados remotos são texto escapado e URLs validadas. Conteúdo profissional adicional é carregado somente quando a policy pede; separar identidade civil profissional dos dados comuns PERSONAL para reduzir exposição acidental.
+
+Banner pessoal: images/social/svetke-main-loop.gif. Avatar: images/social/svetke-profile-icon.webp. Nunca usar avatar como banner ou fallback principal. Ausência de movimento pede composição estática preservando os papéis. WebPs de visuals são recortes editoriais intencionais, não grade automática.
+
+AGORA exibe somente dados reais do provider: presença Discord/atividade/Spotify via Lanyard opcional e GitHub recente quando disponível e permitido pela policy. Capa Spotify é artwork real; sem dado, fallback neutro sem erro técnico nem atividade inventada.

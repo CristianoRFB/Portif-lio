@@ -1,9 +1,11 @@
 flowchart TD
-  InstagramVisitor --> HybridHome --> ProjectsAndGamesOpen
-  HybridHome --> LinkedInPolicy
-  LinkedInPolicy -->|OPEN| LinkedInDestinationCheck
-  LinkedInDestinationCheck -->|configured| LinkedInLink
-  LinkedInDestinationCheck -->|missing| OmitLinkedInCard
-  HybridHome --> DiscordLock --> InstagramDiscordChallenge
-  HybridHome --> GitHubLock --> GitHubChallenge
-  HybridHome -. hidden .-> Curriculum
+  InstagramEntry --> HybridEditorialHome
+  HybridEditorialHome --> PersonalIdentityTechnicalProjects
+  HybridEditorialHome --> ProjectsAndGamesOpen
+  HybridEditorialHome --> LinkedInOpen --> WorkerDestinationResolver
+  HybridEditorialHome --> GitHubLock --> GitHubChallenge
+  HybridEditorialHome --> DiscordLock --> DiscordInstagramChallenge
+  GitHubChallenge --> GitHubCookieOnly
+  DiscordInstagramChallenge --> DiscordCookieOnly
+  MissingSecrets --> FailClosed
+  HybridPolicy --> CurriculumNotRendered

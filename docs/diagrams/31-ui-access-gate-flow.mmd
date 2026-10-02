@@ -1,12 +1,18 @@
 flowchart TD
-  ClickResource --> CheckAudienceRule --> IsHidden
-  IsHidden -->|yes| NoCardNoDialog
-  IsHidden -->|no| IsLocked
-  IsLocked -->|no| HasSafeConfiguredURL
-  HasSafeConfiguredURL -->|yes| OpenURL
-  HasSafeConfiguredURL -->|no| OmitResourceCard
-  IsLocked -->|yes| ChallengeDialog --> VerifierReady
-  VerifierReady -->|no| DisabledAnswerControls --> RemainsLocked
-  VerifierReady -->|yes| ScopedValidation
-  ScopedValidation -->|match and exact scope| ExactResourceGrant --> HasSafeConfiguredURL
-  ScopedValidation -->|mismatch, error or wrong scope| RemainsLocked
+  AudienceRule --> Hidden
+  Hidden -->|yes| NoCardNoHintNoDialog
+  Hidden -->|no| Locked
+  Locked -->|no| SafeDestinationAvailability
+  Locked -->|yes| ServerSessionGrant
+  ServerSessionGrant -->|valid| SafeDestinationAvailability
+  ServerSessionGrant -->|absent| ChallengeDialog
+  ChallengeDialog --> ServerConfigured
+  ServerConfigured -->|no| DisabledControlsAndUnavailableNotice
+  ServerConfigured -->|yes| ExactChallengePOST
+  ExactChallengePOST -->|verified signed cookie| ExactResourceRequest
+  ExactChallengePOST -->|mismatch error or wrong scope| RemainsLocked
+  ExactResourceRequest --> CurrentPolicyAndSafeURL
+  CurrentPolicyAndSafeURL -->|valid| OpenDestination
+  CurrentPolicyAndSafeURL -->|invalid absent or denied| NeutralFailureNoOpen
+  SafeDestinationAvailability -->|configured| OpenDestination
+  SafeDestinationAvailability -->|absent| OmitInertOpenCard

@@ -1,10 +1,15 @@
 flowchart LR
   indexHTML --> appModule
   appModule --> dataModule
-  appModule --> Router
+  appModule --> AccessRouter
   appModule --> PermissionEngine
-  appModule --> ContentResolver
-  appModule --> ChallengeAndSession
+  appModule --> NavigationResolver
+  appModule --> ContentResolver --> CuratedPublicCases
+  appModule --> ChallengeClientAndServerGrantMirror
   appModule --> MotionAndPerformance
-  appModule --> GitHubAndLanyard
+  appModule --> IntegrationProviders
   appModule --> v2CSS
+  ChallengeClientAndServerGrantMirror --> WorkerAPI
+  IntegrationProviders --> WorkerAPI
+  WorkerAPI --> WorkerOnlyProfessionalContent
+  WorkerAPI --> SecretsAndOptionalD1

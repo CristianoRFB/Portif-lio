@@ -1,6 +1,14 @@
 flowchart TD
-  CounterPolicy --> CounterConfigured
-  CounterConfigured -->|no, current state| NoRequestAndNoCounterShown
-  CounterConfigured -->|yes, future configuration only| ValidateProviderAndPrivacy
-  ValidateProviderAndPrivacy -. not implemented .-> OptionalDecorativeCounter
-  OptionalDecorativeCounter -. requires fallback .-> TimeoutAndFallback
+  CounterRequest --> EnabledRealDBSigningAndLimiter
+  EnabledRealDBSigningAndLimiter -->|no| Unavailable503AndNoDisplayedCount
+  EnabledRealDBSigningAndLimiter -->|yes| RequestMethod
+  RequestMethod -->|GET| ReadAggregate
+  RequestMethod -->|POST| SameOriginAndPayloadCheck
+  SameOriginAndPayloadCheck --> SignedVisitCookieValid
+  SignedVisitCookieValid -->|yes| ReadAggregateWithoutIncrement
+  SignedVisitCookieValid -->|no| AtomicD1Increment
+  AtomicD1Increment --> SignedVisitCookie24Hours
+  ReadAggregate --> RealAggregateResponse
+  ReadAggregateWithoutIncrement --> RealAggregateResponse
+  SignedVisitCookie24Hours --> RealAggregateResponse
+  D1Failure --> Unavailable503AndNoDisplayedCount

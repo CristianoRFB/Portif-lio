@@ -1,7 +1,14 @@
 flowchart TD
   EntrySource --> AccessRouter --> AudiencePolicy --> PermissionEngine
-  AudiencePolicy --> ContentResolver --> UI
-  AudiencePolicy --> NavigationResolver --> UI
+  AudiencePolicy --> NavigationResolver --> StaticUI
+  AudiencePolicy --> ContentResolver --> StaticUI
   AudiencePolicy --> Theme
-  AudiencePolicy --> MotionProfile --> MotionManager --> PerformanceManager
-  UI --> OptionalIntegrations
+  AudiencePolicy --> MotionManager
+  PerformanceManager --> MotionManager --> DecorativeEffects
+  StaticUI --> OptionalProviders
+  StaticUI --> ChallengeClient --> WorkerChallengeAPI
+  WorkerSecrets --> WorkerChallengeAPI --> SignedResourceCookie
+  SignedResourceCookie --> WorkerResourceResolver
+  WorkerResourceResolver --> PermissionEngine
+  OptionalProviders --> WorkerIntegrationProxy --> PublicAPIs
+  StaticAssets --> CloudflareWorker --> StaticUI

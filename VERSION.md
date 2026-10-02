@@ -1,6 +1,18 @@
-# LittleLink Version History
+# SVETKESEVEN — histórico de versões
 
-## Current Version: v3.7.0
+## SVETKESEVEN V3 — 2026-10-02
+
+Redesign PERSONAL/HYBRID/PROFESSIONAL, motion gerenciado e evolução para Cloudflare Worker Static Assets. A arquitetura de políticas criada na V2 permanece em `scripts/v2`. Challenges passam para servidor com Secrets e cookies assinados de recurso específico; integrações opcionais conservam fallback.
+
+O estado de testes e publicação está em `docs/validation/v3-requirements-checklist.md`. Esta entrada descreve o escopo da versão e não certifica deploy.
+
+## SVETKESEVEN V2 — 2026-10-01
+
+Arquitetura ES modules, matriz OPEN/LOCK/HIDDEN, source of truth e 36 diagramas. A V3 substitui o gate client-side e o destino de publicação.
+
+## Histórico upstream LittleLink
+
+Versão base: v3.7.0. O histórico abaixo descreve o template original; não é a versão semântica do portfólio.
 
 ### v3.7.0 - 4/18/2025
 - Added [Meetup](https://www.meetup.com/).

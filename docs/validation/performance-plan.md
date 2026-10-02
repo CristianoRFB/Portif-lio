@@ -1,14 +1,26 @@
-# Auditoria de performance e resposta
+# Performance, motion e auditoria visual V3
 
-- Conteúdo estático tem primeiro render sem rede; JavaScript é ES module local.
-- CSS e ícones são locais; fontes Open Sans locais usam `font-display: swap`.
-- Ícone principal é pré-carregado; galeria carrega lazy; layout tem dimensões de mídia.
-- GitHub e Lanyard têm timeout/AbortController e não bloqueiam HTML inicial; GitHub usa cache curto e fallback estático.
-- Motion tier respeita capacidade/touch/largura e degradador por amostragem de frames. Reduced motion desliga transições e GIF.
-- Em telas estreitas, grade cai para coluna e links têm alvo de toque amplo.
-- Preview local inspecionado visualmente em 360, 390, 768, 1280 e 1440 px; no render observado não houve corte de conteúdo ou barra horizontal visível. Em 360 px, a navegação quebra em duas linhas sem ocultar itens.
-- Modal de acesso observado em 390 px; cabe na viewport e mantém foco em um controle disponível. Sem verifier, resposta e envio ficam desativados e o recurso continua bloqueado.
-- Rotas verificadas no preview: Home PERSONAL, About PERSONAL, Projects, detalhe de projeto, Games, Links, Home/Links HYBRID, Home/Resume PROFESSIONAL, estado do gate e carregamento inicial.
-- O Professional foi inspecionado em 390, 1280 e 1440 px; avatar do GitHub separado do banner pessoal e tema frio discreto. PERSONAL/HYBRID foram inspecionados em 360, 390 e 768 px.
+## Gates
 
-Não há coleta remota de métricas; Lighthouse, throttling de rede, teste físico em dispositivos e medição numérica de contraste não foram executados. A tela de erro foi revisada no código, mas não houve falha forçada no preview.
+O primeiro render é estático; APIs com timeout/cache/fallback enriquecem depois. Assets têm proporção reservada; abaixo da dobra usam lazy loading. Banner GIF e avatar têm funções distintas; reduced motion remove reprodução decorativa. Fontes usam fallback local e carregamento sem bloquear texto.
+
+MotionManager implementa efeitos reais; PerformanceManager limita HIGH/MEDIUM/LOW. Ponteiro deve usar requestAnimationFrame, leitura de geometria isolada e transforms; touch não instala efeitos de mouse. Reduced motion desliga assinatura, parallax e reveal animado; degradação remove decoração antes de interação.
+
+## Cobertura obrigatória corrente
+
+| Largura | PERSONAL Home/About/Projects/Links | HYBRID Home/Links | PROFESSIONAL Home/Projects/Resume/Contact | Modal/fallback |
+|---:|---|---|---|---|
+| 360 | PENDING | PENDING | PENDING | PENDING |
+| 390 | PENDING | PENDING | PENDING | PENDING |
+| 430 | PENDING | PENDING | PENDING | PENDING |
+| 768 | PENDING | PENDING | PENDING | PENDING |
+| 1280 | PENDING | PENDING | PENDING | PENDING |
+| 1440 | PENDING | PENDING | PENDING | PENDING |
+
+Para cada render: registrar screenshot/inspeção real, overflow, corte, texto, alvos de toque, navegação, banner/avatar, contraste, HIDDEN e console. Modal precisa caber no viewport, manter foco e restaurá-lo. Fallback externo deve ser forçado/observado, não inferido só pelo catch.
+
+Lighthouse, CLS numérico, contraste calculado e dispositivo físico só podem ser alegados se executados. Ausência visual de salto não prova CLS zero.
+
+## Evidência histórica
+
+A V2 registrou observação local em cinco larguras (sem 430), gate a 390 e 23 testes. Essa evidência está preservada como histórico e não preenche a tabela V3.

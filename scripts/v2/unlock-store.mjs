@@ -1,30 +1,7 @@
 import { CHALLENGE_CONFIG } from "./data.mjs";
-
-const STORAGE_KEY = "sv7:resource-grants:v2";
-
-function readGrants(storage, definitions) {
-  try {
-    const parsed = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}");
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-    return Object.fromEntries(Object.entries(parsed).filter(([resourceId, challengeId]) => (
-      typeof challengeId === "string" && definitions[challengeId]?.resourceId === resourceId
-    )));
-  } catch {
-    return {};
-  }
-}
-
-export function createUnlockStore(storage = globalThis.sessionStorage, definitions = CHALLENGE_CONFIG) {
-  let grants = readGrants(storage, definitions);
-
-  function persist() {
-    try {
-      storage?.setItem(STORAGE_KEY, JSON.stringify(grants));
-    } catch {
-      // Private browsing or storage limits keep the grant in memory for this page only.
-    }
-  }
-
+// Presentation state only. The Worker verifies its signed cookie on every protected request.
+export function createUnlockStore(_storage = null, definitions = CHALLENGE_CONFIG) {
+  let grants = {};
   return Object.freeze({
     isUnlocked(resourceId, challengeId) {
       return Boolean(resourceId && challengeId && grants[resourceId] === challengeId);
@@ -32,15 +9,14 @@ export function createUnlockStore(storage = globalThis.sessionStorage, definitio
     grant(resourceId, challengeId) {
       if (!resourceId || !challengeId || definitions[challengeId]?.resourceId !== resourceId) return false;
       grants = { ...grants, [resourceId]: challengeId };
-      persist();
       return true;
     },
-    clear() {
-      grants = {};
-      persist();
+    replaceFromSession(sessionGrants = {}) {
+      grants = Object.fromEntries(Object.values(definitions)
+        .filter((definition) => sessionGrants[definition.resourceId] === true)
+        .map((definition) => [definition.resourceId, definition.id]));
     },
-    snapshot() {
-      return { ...grants };
-    },
+    clear() { grants = {}; },
+    snapshot() { return { ...grants }; },
   });
 }

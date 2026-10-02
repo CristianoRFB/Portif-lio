@@ -31,7 +31,7 @@ Cada item corresponde ao arquivo `docs/diagrams/NN-slug.mmd`.
 27. Responsive Strategy
 28. Security Boundary
 29. Privacy/Identity Separation
-30. GitHub Pages Deployment
+30. Cloudflare Worker Deployment (`30-cloudflare-worker-deployment.mmd`)
 31. UI Access Gate Flow
 32. Legacy Link Migration
 33. External API Failure/Fallback

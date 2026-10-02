@@ -1,75 +1,59 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="blood">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b0b0d">
-    <meta name="description" content="SvekteSeven — portfólio, projetos e presença digital em contextos pessoal, híbrido e profissional.">
-    <meta property="og:title" content="SvekteSeven">
-    <meta property="og:description" content="Um portfólio, vários contextos. Projetos públicos e presença digital.">
-    <link rel="canonical" href="https://svetkeseven.github.io/">
-    <link rel="icon" type="image/svg+xml" href="images/icons/generic-website.svg">
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/v2.css">
-    <title data-page-title>SvekteSeven</title>
-    <script>
-      window.setTimeout(() => {
-        const loading = document.querySelector("[data-app-loading]");
-        if (!loading) return;
-        loading.outerHTML = '<section class="runtime-error" role="alert"><h1>Conteúdo temporariamente indisponível</h1><p>Atualize a página para tentar novamente.</p></section>';
-        const navLoading = document.querySelector("[data-shell-nav-loading]");
-        if (navLoading) {
-          navLoading.textContent = "Navegação indisponível";
-          navLoading.setAttribute("role", "alert");
-        }
-      }, 8000);
-    </script>
-    <script type="module">
-      import("./scripts/v2/app.mjs?v=9").catch(() => {
-        const loading = document.querySelector("[data-app-loading]");
-        if (loading) {
-          loading.outerHTML = '<section class="runtime-error" role="alert"><h1>Conteúdo temporariamente indisponível</h1><p>Atualize a página para tentar novamente.</p></section>';
-        }
-        const navLoading = document.querySelector("[data-shell-nav-loading]");
-        if (navLoading) {
-          navLoading.textContent = "Navegação indisponível";
-          navLoading.setAttribute("role", "alert");
-        }
-      });
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
-    <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href="#" aria-label="SvekteSeven — início">
-          <span>SVETKE<span class="brand-accent">SEVEN</span></span>
-        </a>
-        <div class="header-tools">
-          <div data-theme-control></div>
-          <button class="share-button" type="button" data-share-profile aria-label="Compartilhar esta página">Compartilhar</button>
-        </div>
-      </header>
-      <nav class="primary-nav" aria-label="Navegação principal"><p class="runtime-loading" data-shell-nav-loading role="status">Carregando navegação…</p><ul data-nav-list hidden></ul></nav>
-      <main id="main-content" data-app-main tabindex="-1" aria-live="polite" aria-atomic="true"><p class="runtime-loading" data-app-loading role="status">Carregando conteúdo…</p></main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="Portfólio, projetos e presença digital. Um espaço para o pessoal e o profissional.">
+  <meta property="og:title" content="Portfólio — projetos e presença">
+  <meta property="og:description" content="Projetos, código e presença digital.">
+  <link rel="canonical" href="https://portif-lio.acai-mais-sabor.workers.dev/">
+  <link data-favicon rel="icon" type="image/svg+xml" href="images/icons/generic-website.svg">
+  <link rel="preload" href="fonts/v3/space-grotesk-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <title data-page-title>Portfólio</title>
+  <script type="module" src="scripts/v2/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+  <div class="cursor-atmosphere" data-cursor-atmosphere aria-hidden="true"></div>
+  <div class="site-shell">
+    <aside class="site-rail" data-site-rail>
+      <a class="brand" data-brand href="#home" aria-label="Portfólio — início"><span class="brand-mark">/</span><span class="brand-word">PORTFÓLIO</span></a>
+      <button class="menu-toggle" data-menu-toggle type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+      <div class="rail-content" id="primary-navigation">
+        <nav class="primary-nav" aria-label="Navegação principal"><p class="runtime-loading" data-shell-nav-loading role="status">Carregando…</p><ul data-nav-list hidden></ul></nav>
+        <div class="rail-bottom"><div data-theme-control></div><button class="share-button" type="button" data-share-profile>Compartilhar <span aria-hidden="true">↗</span></button><p class="rail-note" data-rail-note></p></div>
+      </div>
+    </aside>
+    <div class="content-shell">
+      <header class="page-meta"><span data-context-label>PROJETOS & PRESENÇA</span><span class="meta-index" data-page-index>01 / INÍCIO</span></header>
+      <main id="main-content" data-app-main tabindex="-1"><p class="runtime-loading" data-app-loading role="status">Abrindo o portfólio…</p></main>
       <footer class="site-footer" data-app-footer></footer>
     </div>
-    <p class="sr-only" data-live-status role="status" aria-live="polite"></p>
-
-    <dialog class="challenge-dialog" data-challenge-dialog aria-labelledby="challenge-heading">
-      <form data-challenge-form method="dialog">
-        <p class="eyebrow">VERIFICAÇÃO DE ACESSO</p>
-        <h2 id="challenge-heading">Desafio para <span data-challenge-title></span></h2>
-        <p data-challenge-question></p>
-        <label for="challenge-answer">Sua resposta</label>
-        <input id="challenge-answer" name="challenge-answer" type="text" autocomplete="off" required>
-        <p class="form-notice" data-challenge-notice role="status"></p>
-        <p class="form-error" data-challenge-error role="alert"></p>
-        <div class="dialog-actions">
-          <button class="button button--quiet" type="button" data-close-dialog>Fechar</button>
-          <button class="button button--primary" type="submit" data-challenge-submit>Validar</button>
-        </div>
-      </form>
-    </dialog>
-  </body>
+  </div>
+  <p class="sr-only" data-live-status role="status" aria-live="polite"></p>
+  <noscript><p class="runtime-error">Ative o JavaScript para navegar pelos projetos e perfis deste portfólio.</p></noscript>
+  <dialog class="challenge-dialog" data-challenge-dialog aria-labelledby="challenge-heading">
+    <form data-challenge-form>
+      <p class="eyebrow">ACESSO PESSOAL <span aria-hidden="true">/</span></p>
+      <h2 id="challenge-heading">Um passo para<br><span data-challenge-title></span></h2>
+      <p data-challenge-question></p>
+      <label for="challenge-answer">Sua resposta</label>
+      <input id="challenge-answer" name="challenge-answer" type="text" autocomplete="off" maxlength="200" required>
+      <p class="form-notice" data-challenge-notice role="status"></p>
+      <p class="form-error" data-challenge-error role="alert"></p>
+      <div class="dialog-actions"><button class="button button--quiet" type="button" data-close-dialog>Voltar</button><button class="button button--primary" type="submit" data-challenge-submit>Continuar <span aria-hidden="true">→</span></button></div>
+    </form>
+  </dialog>
+  <script>
+    window.setTimeout(() => {
+      const loading = document.querySelector('[data-app-loading]');
+      if (loading) loading.outerHTML = '<section class="runtime-error" role="alert"><h1>Uma pausa por aqui.</h1><p>Não foi possível abrir o conteúdo. Atualize a página para tentar novamente.</p></section>';
+      const navLoading = document.querySelector('[data-shell-nav-loading]');
+      if (navLoading) navLoading.textContent = 'Navegação indisponível';
+    }, 8000);
+  </script>
+</body>
 </html>

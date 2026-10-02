@@ -1,11 +1,12 @@
 flowchart TD
-  SelectProject --> ResolveSlug --> ProjectExists
-  ProjectExists -->|no| ReturnHome
-  ProjectExists -->|yes| PublicDescriptionExists
-  PublicDescriptionExists -->|yes| ShowObservedMetadata
-  PublicDescriptionExists -->|no| ShowTitleAndAvailableMetadata
-  ShowObservedMetadata --> CheckGitHubRule
-  ShowTitleAndAvailableMetadata --> CheckGitHubRule
-  CheckGitHubRule -->|HIDDEN| NoRepositoryAction
-  CheckGitHubRule -->|OPEN| RepositoryLink
-  CheckGitHubRule -->|LOCK| GitHubChallenge
+  SelectProject --> ResolveCuratedSlug
+  ResolveCuratedSlug -->|unknown| HomeFallback
+  ResolveCuratedSlug -->|known| RenderObservedCaseStudyFields
+  RenderObservedCaseStudyFields --> OmitUnprovenFieldsAndMetrics
+  RenderObservedCaseStudyFields --> GitHubResourceRule
+  GitHubResourceRule -->|HIDDEN| NoRepositoryAction
+  GitHubResourceRule -->|OPEN| WorkerCuratedProjectDestination
+  GitHubResourceRule -->|LOCK| GitHubScopedGate
+  GitHubScopedGate -->|signed exact grant| WorkerCuratedProjectDestination
+  GitHubScopedGate -->|unavailable or failure| CaseRemainsReadable
+  WorkerCuratedProjectDestination -->|safe configured URL| OpenRepository
