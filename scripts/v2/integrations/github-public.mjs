@@ -11,7 +11,7 @@ function sourceContext(value = "professional") {
 function safeHttpsUrl(value, hosts = []) {
   try {
     const parsed = new URL(value);
-    return parsed.protocol === "https:" && (!hosts.length || hosts.includes(parsed.hostname)) ? parsed.href : "";
+    return parsed.protocol === "https:" && !parsed.username && !parsed.password && (!hosts.length || hosts.includes(parsed.hostname)) ? parsed.href : "";
   } catch { return ""; }
 }
 
@@ -69,12 +69,12 @@ export async function loadPublicProjects(options = {}) {
 export async function loadProfessionalResources(options = {}) {
   const context = sourceContext(options.source);
   if (!context) return {};
-  const entries = await Promise.all(["github", "linkedin"].map(async (resourceId) => {
+  const resourceHosts = { github: ["github.com"], linkedin: ["www.linkedin.com", "linkedin.com"], discord: ["discord.gg", "discord.com"], curriculum: [] };
+  const entries = await Promise.all(Object.keys(resourceHosts).map(async (resourceId) => {
     if (context.policy.resources[resourceId]?.access === ACCESS.HIDDEN) return null;
     try {
       const payload = await requestJson(`/api/resource/${resourceId}?source=${context.source}`, options);
-      const hosts = resourceId === "github" ? ["github.com"] : ["www.linkedin.com", "linkedin.com"];
-      const href = safeHttpsUrl(payload.href, hosts);
+      const href = safeHttpsUrl(payload.href, resourceHosts[resourceId]);
       return href ? [resourceId, href] : null;
     } catch { return null; }
   }));

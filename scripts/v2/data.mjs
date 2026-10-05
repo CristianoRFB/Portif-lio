@@ -147,7 +147,6 @@ export const CHALLENGE_CONFIG = Object.freeze({
     resourceId: "github",
     policies: ["PERSONAL", "HYBRID"],
     normalization: "trim-case-insensitive",
-    verifier: { algorithm: "SHA-256", salt: "", digest: "", configured: false },
   },
   CHALLENGE_DISCORD_INSTAGRAM: {
     id: "CHALLENGE_DISCORD_INSTAGRAM",
@@ -155,6 +154,5 @@ export const CHALLENGE_CONFIG = Object.freeze({
     resourceId: "discord",
     policies: ["HYBRID"],
     normalization: "trim-case-insensitive-preserve-punctuation",
-    verifier: { algorithm: "SHA-256", salt: "", digest: "", configured: false },
   },
 });

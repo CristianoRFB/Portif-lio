@@ -1,5 +1,16 @@
 flowchart TD
-  AudienceMotionIntent --> ReadDeviceAndPreference --> ReducedMotionCheck
-  ReducedMotionCheck -->|yes| LowMotionAndNoGIF
-  ReducedMotionCheck -->|no| DeviceTier --> HighOrMediumOrLow
-  HighOrMediumOrLow --> DecorativeMotionOnly
+  PolicyIntent[PERSONAL HIGH; HYBRID and PROFESSIONAL MEDIUM] --> DeviceTier
+  WidthTouchCoresMemoryAndReducedMotion --> DeviceTier
+  DeviceTier --> EffectiveTier[Lower of policy, device and degradation ceiling]
+  EffectiveTier --> LowCheck
+  LowCheck -->|LOW| StaticUsableContent
+  StaticUsableContent --> NoPointerListenerOrAtmosphere
+  StaticUsableContent --> RevealsVisibleAndNoParallax
+  LowCheck -->|MEDIUM or HIGH and fine pointer| RAFSmoothedAtmosphere
+  RAFSmoothedAtmosphere --> TransformBehindClickableContent
+  EffectiveTier -->|MEDIUM or HIGH| IntersectionObserverReveals
+  EffectiveTier -->|HIGH| RAFBannerParallaxCappedEightPixels
+  ReducedMotionPreference --> StaticPosterInsteadOfGIF
+  HiddenDocument --> CancelAnimationFrameAndHideAtmosphere
+  ChangedView --> DisconnectOldObserverAndMountNewView
+  ChangedDeviceOrPreference --> DeviceTier

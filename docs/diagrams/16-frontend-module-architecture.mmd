@@ -5,11 +5,14 @@ flowchart LR
   appModule --> PermissionEngine
   appModule --> NavigationResolver
   appModule --> ContentResolver --> CuratedPublicCases
+  appModule --> PureViewRenderer
+  PureViewRenderer --> PolicyResolvedPagesAndEscapedMarkup
+  appModule --> SameOriginAPIClient
   appModule --> ChallengeClientAndServerGrantMirror
   appModule --> MotionAndPerformance
   appModule --> IntegrationProviders
   appModule --> v2CSS
-  ChallengeClientAndServerGrantMirror --> WorkerAPI
+  ChallengeClientAndServerGrantMirror --> SameOriginAPIClient --> WorkerAPI
   IntegrationProviders --> WorkerAPI
   WorkerAPI --> WorkerOnlyProfessionalContent
   WorkerAPI --> SecretsAndOptionalD1

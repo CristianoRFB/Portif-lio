@@ -1,7 +1,12 @@
 stateDiagram-v2
-  [*] --> HIGH
-  HIGH --> MEDIUM: low frame rate
-  MEDIUM --> LOW: low frame rate
-  HIGH --> LOW: reduced motion or limited device
-  LOW --> LOW: content remains usable
-  MEDIUM --> MEDIUM: sufficient frame rate
+  [*] --> DevicePolicyChoice
+  DevicePolicyChoice --> HIGH: capable desktop and PERSONAL intent
+  DevicePolicyChoice --> MEDIUM: medium device or HYBRID/PROFESSIONAL intent
+  DevicePolicyChoice --> LOW: touch, reduced motion or limited device
+  HIGH --> MEDIUM: sampled frame budget exceeded
+  MEDIUM --> LOW: sampled frame budget exceeded
+  HIGH --> LOW: reduced motion or touch selected
+  MEDIUM --> LOW: reduced motion or touch selected
+  HIGH --> HIGH: frame budget respected
+  MEDIUM --> MEDIUM: frame budget respected
+  LOW --> LOW: degradation ceiling; functional content remains

@@ -124,9 +124,10 @@ async function upstreamJson(url, env) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 4000);
   try {
-    const response = await (env.FETCH ?? fetch)(url, {
+    const fetchImpl = env.FETCH ?? globalThis.fetch.bind(globalThis);
+    const response = await fetchImpl(url, {
       signal: controller.signal,
-      redirect: "error",
+      redirect: "manual",
       headers: { Accept: "application/json", "User-Agent": "SVETKESEVEN-Public-Portfolio", "X-GitHub-Api-Version": "2022-11-28" },
     });
     if (!response.ok) throw new Error("Upstream unavailable");

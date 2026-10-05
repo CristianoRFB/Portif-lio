@@ -1,7 +1,15 @@
 flowchart TD
-  WidthTouchCoresMemoryPreference --> DeviceProfile --> ChooseQualityTier
-  ChooseQualityTier --> RenderContentImmediately
-  RenderContentImmediately --> SampleFrameTime --> BudgetCheck
-  BudgetCheck -->|over budget and above LOW| DegradeOneTier --> SampleAgain
-  SampleAgain --> BudgetCheck
-  BudgetCheck -->|within budget or already LOW| KeepTier
+  InitialRouteAndLocalContent --> ImmediateRender
+  ImmediateRender --> OptionalTimedAPIEnrichment
+  Environment[Width, touch, cores, RAM and reduced motion] --> DeviceTier
+  DeviceTier --> PolicyCeiling --> EffectiveMotionTier
+  EffectiveMotionTier -->|LOW, touch or reduced motion| SkipFrameSampling
+  EffectiveMotionTier -->|MEDIUM or HIGH| SampleOneHundredTwentyFrames
+  SampleOneHundredTwentyFrames --> IgnoreHiddenDocumentAndLongSuspensions
+  IgnoreHiddenDocumentAndLongSuspensions --> BudgetCheck[Mean above 26ms or more than 30 percent above 28ms]
+  BudgetCheck -->|false| KeepCeilingAndStopSampling
+  BudgetCheck -->|true| DegradeOneTierAndPersistCeiling
+  DegradeOneTierAndPersistCeiling --> RemoveExpensiveDecoration
+  DegradeOneTierAndPersistCeiling -->|still above LOW| SampleOneHundredTwentyFrames
+  DegradeOneTierAndPersistCeiling -->|LOW| StopSampling
+  RemoveExpensiveDecoration --> ContentNavigationAndPermissionsPreserved

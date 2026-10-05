@@ -5,9 +5,9 @@ export function profileDevice(environment = {}) {
   const touch = environment.touch ?? (globalThis.navigator?.maxTouchPoints > 0);
   const reducedMotion = environment.reducedMotion ?? false;
   const cores = environment.hardwareConcurrency ?? globalThis.navigator?.hardwareConcurrency ?? 4;
-  const memory = environment.deviceMemory ?? globalThis.navigator?.deviceMemory ?? 4;
+  const memory = environment.deviceMemory ?? globalThis.navigator?.deviceMemory ?? 8;
 
-  if (reducedMotion || touch || width < 700 || cores <= 4 || memory <= 4) return "LOW";
+  if (reducedMotion || touch || width < 700 || cores <= 2 || memory <= 2) return "LOW";
   if (cores >= 8 && memory >= 8 && width >= 1200) return "HIGH";
   return "MEDIUM";
 }
@@ -22,4 +22,28 @@ export function chooseQuality(policyProfile, environment = {}) {
 export function degradeQuality(currentQuality) {
   const index = QUALITY_ORDER.indexOf(currentQuality);
   return QUALITY_ORDER[Math.min(index + 1, QUALITY_ORDER.length - 1)] ?? "LOW";
+}
+
+export function createPerformanceMonitor({ onDegrade = () => {} } = {}) {
+  let sampling = false;
+  return Object.freeze({
+    sample(initialQuality, environment = {}) {
+      if (sampling || initialQuality === "LOW" || environment.reducedMotion || environment.touch || !globalThis.requestAnimationFrame) return;
+      sampling = true;
+      let quality = initialQuality, previous = 0, count = 0, total = 0, slow = 0;
+      const frame = (now) => {
+        if (globalThis.document?.hidden) { sampling = false; return; }
+        const duration = previous ? now - previous : 0;
+        previous = now;
+        if (duration > 0 && duration < 150) { count += 1; total += duration; if (duration > 28) slow += 1; }
+        if (count < 120) { requestAnimationFrame(frame); return; }
+        if ((total / count > 26 || slow / count > 0.3) && quality !== "LOW") {
+          quality = degradeQuality(quality); onDegrade(quality);
+          if (quality !== "LOW") { previous = 0; count = 0; total = 0; slow = 0; requestAnimationFrame(frame); return; }
+        }
+        sampling = false;
+      };
+      requestAnimationFrame(frame);
+    },
+  });
 }

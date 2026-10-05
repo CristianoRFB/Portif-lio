@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "npm run build && wrangler dev",
-    "test": "node tests/architecture.test.mjs && node tests/content.test.mjs && node tests/edge.test.mjs",
+    "test": "node tests/architecture.test.mjs && node tests/content.test.mjs && node tests/edge.test.mjs && node tests/views.test.mjs",
     "check": "node scripts/check-modules.mjs",
     "deploy": "npm run build && node scripts/assert-deploy.mjs && wrangler deploy",
     "deploy:check": "npm run build && wrangler deploy --dry-run",

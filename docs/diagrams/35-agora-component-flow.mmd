@@ -5,8 +5,9 @@ flowchart TD
   SocialLanyardAvailability -->|available| ObservedStatusGameAndSpotify
   ObservedStatusGameAndSpotify --> RealStatusAndActivity
   ObservedStatusGameAndSpotify -->|active valid track| RealMusicAndArtwork
-  AllowedNowSources --> GitHubResourceAccess
-  GitHubResourceAccess -->|OPEN or verified grant| RealCuratedRecentPublicEvent
-  GitHubResourceAccess -->|LOCK without grant| NoProfessionalActivityLeak
+  AllowedNowSources --> PolicyGitHubProviderEnabled
+  PolicyGitHubProviderEnabled -->|PROFESSIONAL| RealCuratedRecentPublicEvent
+  PolicyGitHubProviderEnabled -->|PERSONAL or HYBRID| NoProfessionalActivityLeak
   RealCuratedRecentPublicEvent -->|no event or API failure| NeutralActivityFallback
+  RealCuratedRecentPublicEvent --> ActualTimestampNotClaimedAsLive
   ProfessionalPolicy --> NoDiscordSpotifyOrPersonalMedia

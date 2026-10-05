@@ -1,8 +1,16 @@
 flowchart TD
-  ViewportWidth --> NarrowBreakpoint
-  NarrowBreakpoint -->|at or below 600px| SingleColumnCardsAndWrappedNavigation
-  NarrowBreakpoint -->|above 600px| MultiColumnCardsAndGallery
-  SingleColumnAndCompactNavigation --> LargeTouchTargets
-  MultiColumnCardsAndGallery --> KeyboardFocusVisible
-  LargeTouchTargets --> SameContentAndPolicy
-  KeyboardFocusVisible --> SameContentAndPolicy
+  ViewportWidth --> RailBreakpoint
+  RailBreakpoint -->|above 900px| StickyDesktopRailAndWideEditorialContent
+  RailBreakpoint -->|900px or below| CompactTopRailAndMenuButton
+  CompactTopRailAndMenuButton --> ExpandedMenuWithAriaAndEscape
+  ViewportWidth --> CompositionBreakpoint
+  CompositionBreakpoint -->|above 700px| ProportionedEditorialColumns
+  CompositionBreakpoint -->|700px or below| StackedHeroProjectsNowAndDirectory
+  StackedHeroProjectsNowAndDirectory --> HideSecondaryProfessionalPortrait
+  BannerAspectRatioAndSeparateAvatar --> ReservedMediaDimensions
+  DialogViewportBounds --> ScrollableDialogAndFocusRestoration
+  TouchOrReducedMotion --> LowDecorationAndUsableNavigation
+  RequiredWidths[360, 390, 430, 768, 1280 and 1440px] --> RealBrowserAudit
+  RealBrowserAudit --> OverflowTextImagesTapTargetsConsoleAndPolicy
+  StickyDesktopRailAndWideEditorialContent --> SameCanonicalPolicies
+  ExpandedMenuWithAriaAndEscape --> SameCanonicalPolicies

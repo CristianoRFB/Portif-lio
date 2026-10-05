@@ -147,6 +147,16 @@ test("GitHub only enriches curated projects and never surfaces arbitrary public 
   assert.equal(payload.activity, null);
 });
 
+test("upstream redirects remain manual and cannot send requests to unapproved destinations", async () => {
+  const calls = [];
+  const env = { ...configuredEnv, GITHUB_USERNAME: "SyntheticRedirectFixture", FETCH: async (url, options) => {
+    calls.push({ url, options });
+    return new Response(null, { status: 302, headers: { Location: "https://untrusted.example/redirect" } });
+  } };
+  assert.equal((await fetchEdge("/api/integrations/github?source=professional", {}, env)).status, 502);
+  assert.ok(calls.every(({ url, options }) => new URL(url).hostname === "api.github.com" && options.redirect === "manual"));
+});
+
 test("contact reports received only after valid bounded input persists to D1", async () => {
   const writes = [];
   const env = { ...configuredEnv, CONTACT_ENABLED: "true", DB: { prepare: (sql) => ({ bind: (...values) => ({ run: async () => { writes.push({ sql, values }); return { success: true }; } }) }) } };

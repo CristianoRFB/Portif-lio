@@ -18,6 +18,8 @@ sequenceDiagram
     alt valid candidate and exact scope
       Worker-->>Browser: Signed HttpOnly resource cookie, 1800 seconds
       Worker-->>UI: Granted resource ID only
+      UI->>Worker: GET session and confirm matching verified grant
+      Worker-->>UI: Exact resource grant reflected in memory
       UI->>Worker: GET destination for exact resource
       Worker->>Worker: Verify cookie and apply current policy
       Worker-->>UI: Safe destination

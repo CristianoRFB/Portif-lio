@@ -2,7 +2,7 @@ flowchart TD
   AppShell --> ContextAndRail
   ContextAndRail --> AccessRouter
   ContextAndRail --> NavigationResolver
-  AppShell --> EditorialPage
+  AppShell --> PureViewRenderer --> EditorialPage
   EditorialPage --> ContentResolver
   EditorialPage --> PermissionEngine
   EditorialPage --> CuratedProjectsAndDetails
@@ -11,5 +11,7 @@ flowchart TD
   EditorialPage --> ChallengeDialog
   ChallengeDialog --> ChallengeClient --> WorkerAPI
   EditorialPage --> OptionalContactClient --> WorkerContact
+  SameOriginAPIClient --> ChallengeClient
+  SameOriginAPIClient --> OptionalContactClient
   AppShell --> MotionManager
   PerformanceManager --> MotionManager

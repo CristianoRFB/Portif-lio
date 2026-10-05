@@ -82,6 +82,39 @@ test("professional resource loading skips HIDDEN and retains only server-authori
   assert.ok(calls.every(({ options }) => options.credentials === "same-origin" && !("Authorization" in options.headers)));
 });
 
+test("resource hydration includes real configured Discord and curriculum while preserving audience rules", async () => {
+  const available = { github: "https://github.com/fixture", linkedin: "https://www.linkedin.com/in/fixture/", discord: "https://discord.gg/fixture", curriculum: "https://example.com/fixture-cv.pdf" };
+  const requested = [];
+  const fetchImpl = async (url) => {
+    requested.push(url);
+    const resourceId = url.match(/\/api\/resource\/([^?]+)/)?.[1];
+    return jsonResponse({ ok: true, resourceId, href: available[resourceId] });
+  };
+  const personal = await loadProfessionalResources({ source: "discord", fetchImpl });
+  assert.deepEqual(personal, { github: available.github, discord: available.discord });
+  assert.ok(requested.every((url) => !/linkedin|curriculum/.test(url)));
+  requested.length = 0;
+  const hybrid = await loadProfessionalResources({ source: "instagram", fetchImpl });
+  assert.deepEqual(hybrid, { github: available.github, linkedin: available.linkedin, discord: available.discord });
+  assert.ok(requested.every((url) => !url.includes("curriculum")));
+  requested.length = 0;
+  const professional = await loadProfessionalResources({ source: "professional", fetchImpl });
+  assert.deepEqual(professional, { github: available.github, linkedin: available.linkedin, curriculum: available.curriculum });
+  assert.ok(requested.every((url) => !url.includes("/discord")));
+});
+
+test("resource hydration rejects unsafe configured URLs and wrong Discord hosts without inventing replacements", async () => {
+  const disallowed = { github: "https://github.com@untrusted.example/fixture", linkedin: "https://www.linkedin.com.evil.example/fixture", discord: "https://untrusted.example/invite", curriculum: "http://example.com/cv.pdf" };
+  const fetchImpl = async (url) => {
+    const resourceId = url.match(/\/api\/resource\/([^?]+)/)?.[1];
+    return jsonResponse({ ok: true, href: disallowed[resourceId] });
+  };
+  assert.deepEqual(await loadProfessionalResources({ source: "professional", fetchImpl }), {});
+  assert.deepEqual(await loadProfessionalResources({ source: "instagram", fetchImpl }), {});
+  const credentialed = await loadProfessionalResources({ source: "professional", fetchImpl: async () => jsonResponse({ ok: true, href: "https://user:password@example.com/cv.pdf" }) });
+  assert.deepEqual(credentialed, {});
+});
+
 test("professional content response normalizes profile while preserving curated fallback on API failure", async () => {
   const calls = [];
   const fetchImpl = async (url, options) => {

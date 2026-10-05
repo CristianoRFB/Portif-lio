@@ -13,11 +13,38 @@ import { createUnlockStore } from "../scripts/v2/unlock-store.mjs";
 import { chooseQuality, degradeQuality, profileDevice } from "../scripts/v2/performance-manager.mjs";
 import { loadPublicProfile, loadPublicProjects } from "../scripts/v2/integrations/github-public.mjs";
 import { loadSpotifyActivity } from "../scripts/v2/integrations/lanyard.mjs";
+import worker from "../worker/index.mjs";
+import { professionalContent } from "../worker/content/professional.mjs";
+import { sha256Hex } from "../worker/security.mjs";
 
 class MemoryStorage {
   #values = new Map();
-  getItem(key) { return this.#values.get(key) ?? null; }
-  setItem(key, value) { this.#values.set(key, String(value)); }
+  reads = 0;
+  writes = 0;
+  getItem(key) { this.reads++; return this.#values.get(key) ?? null; }
+  setItem(key, value) { this.writes++; this.#values.set(key, String(value)); }
+}
+
+const fixtureOrigin = "https://architecture.example";
+const allowLimit = { limit: async () => ({ success: true }) };
+const baseEdgeEnv = { CHALLENGE_LIMITER: allowLimit, CONTACT_LIMITER: allowLimit, PUBLIC_API_LIMITER: allowLimit };
+function browserFixture(env = baseEdgeEnv) {
+  let cookie = "";
+  const calls = [];
+  return {
+    calls,
+    fetchImpl: async (path, options = {}) => {
+      calls.push({ path, options });
+      const request = new Request(`${fixtureOrigin}${path}`, {
+        ...options,
+        headers: { ...options.headers, Origin: fixtureOrigin, ...(cookie ? { Cookie: cookie } : {}) },
+      });
+      const response = await worker.fetch(request, env);
+      const issued = response.headers.get("Set-Cookie");
+      if (issued) cookie = issued.split(";")[0];
+      return response;
+    },
+  };
 }
 
 test("Discord and TikTok remain distinct sources sharing PERSONAL policy", () => {
@@ -84,16 +111,26 @@ test("HIDDEN resources are absent and never open a gate", () => {
   assert.equal(RESOURCE_CATALOG.discord.href, null);
 });
 
-test("LOCK grants unlock only the matching resource and challenge", () => {
-  const store = createUnlockStore(new MemoryStorage());
+test("LOCK grants unlock only the matching resource and challenge", async () => {
+  const maliciousStorage = new MemoryStorage();
+  maliciousStorage.setItem("sv7:unlock:v2", JSON.stringify({ github: "CHALLENGE_GITHUB", discord: "CHALLENGE_DISCORD_INSTAGRAM", unlockAll: true }));
+  const store = createUnlockStore(maliciousStorage);
   assert.equal(getResourceAccess("PERSONAL", "github", store).access, ACCESS.LOCK);
   assert.equal(store.grant("discord", "CHALLENGE_GITHUB"), false);
   assert.equal(store.grant("github", "CHALLENGE_DISCORD_INSTAGRAM"), false);
   assert.equal(store.grant("github", "CHALLENGE_GITHUB"), true);
   assert.equal(getResourceAccess("PERSONAL", "github", store).access, ACCESS.OPEN);
+  assert.equal((await browserFixture().fetchImpl("/api/resource/github?source=discord")).status, 403, "a memory grant must never authorize the Worker");
   assert.equal(getResourceAccess("HYBRID", "discord", store).access, ACCESS.LOCK);
   assert.equal(store.isUnlocked("discord", "CHALLENGE_GITHUB"), false);
   assert.deepEqual(store.snapshot(), { github: "CHALLENGE_GITHUB" });
+  assert.equal(maliciousStorage.reads, 0);
+  assert.equal(maliciousStorage.writes, 1);
+  assert.deepEqual(createUnlockStore(maliciousStorage).snapshot(), {});
+  store.replaceFromSession({ discord: true, github: false, unlockAll: true, linkedin: true });
+  assert.deepEqual(store.snapshot(), { discord: "CHALLENGE_DISCORD_INSTAGRAM" });
+  assert.equal(getResourceAccess("HYBRID", "github", store).access, ACCESS.LOCK);
+  assert.equal(getResourceAccess("PROFESSIONAL", "discord", store).visible, false);
 });
 
 test("entry routes resolve source and page without changing policy", () => {
@@ -117,66 +154,73 @@ test("navigation is generated from each audience policy", () => {
 });
 
 test("content variants keep personal identity out of Professional", () => {
-  const personal = resolveIdentity("PERSONAL");
+  const civilFixture = { name: "Fixture Professional", bio: "Public fixture bio", avatarUrl: "https://avatars.githubusercontent.com/u/1", htmlUrl: "https://github.com/fixture" };
+  const personal = resolveIdentity("PERSONAL", civilFixture);
   const hybrid = resolveAbout("HYBRID");
   const professional = resolveIdentity("PROFESSIONAL");
   const professionalAbout = resolveAbout("PROFESSIONAL");
   assert.equal(personal.title, "7 / Zvekt7");
   assert.match(hybrid.body, /perfil profissional/i);
   assert.doesNotMatch(`${professional.title} ${professional.summary} ${professionalAbout.body}`, /Zvekt7|Sete|Discord|Steam/i);
-  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  const appSource = readFileSync(resolve(root, "scripts/v2/app.mjs"), "utf8");
-  assert.doesNotMatch(appSource, /identityVariant\.toUpperCase\(\)|a página continua disponível sem a API|conforme a política desta entrada/i);
+  assert.doesNotMatch(JSON.stringify(personal), /Fixture Professional|Public fixture bio|github\.com\/fixture/);
+  assert.doesNotMatch(JSON.stringify(resolveIdentity("HYBRID", civilFixture)), /Fixture Professional|Public fixture bio/);
+  assert.equal(resolveIdentity("PROFESSIONAL", civilFixture).title, civilFixture.name);
+  assert.equal(professional.avatarUrl, null);
 });
 
 test("public project fallback contains only evidence-backed fields", () => {
   const projects = resolveProjects();
   assert.ok(projects.some((project) => project.slug === "sistema-de-banca"));
-  assert.ok(projects.every((project) => project.url.startsWith("https://github.com/")));
+  assert.ok(projects.every((project) => project.url === "" && project.homepage === ""));
+  assert.ok(projects.every((project) => project.description && project.caseStudy.features.length));
+  assert.doesNotMatch(JSON.stringify(projects), /CristianoRFB|github\.com|github\.io/);
   assert.deepEqual(resolveSkills(projects).items, ["CSS", "TypeScript"]);
 });
 
-test("project detail omits descriptions that were not published", () => {
-  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  const appSource = readFileSync(resolve(root, "scripts/v2/app.mjs"), "utf8");
-  assert.match(appSource, /const description = project\.description \?/);
-  assert.doesNotMatch(appSource, /O repositório não publica uma descrição de projeto/);
+test("project details preserve evidenced editorial descriptions and omit unknown repository details", () => {
+  const projects = resolveProjects([{ slug: "sistema-de-banca", description: "Invented external result", url: "javascript:alert(1)" }, { slug: "unknown-project", title: "Invented case", description: "Invented result" }]);
+  assert.equal(projects.find((project) => project.slug === "unknown-project"), undefined);
+  assert.notEqual(projects.find((project) => project.slug === "sistema-de-banca").description, "Invented external result");
+  assert.equal(projects.find((project) => project.slug === "sistema-de-banca").url, "");
+  assert.ok(projects.every((project) => !("metrics" in project) && !("clients" in project)));
 });
 
 test("challenge answers are not configured in the public source", async () => {
   for (const challenge of Object.values(CHALLENGE_CONFIG)) {
-    assert.equal(challenge.verifier.configured, false);
-    assert.equal(challenge.verifier.digest, "");
-    assert.equal("answer" in challenge, false);
+    for (const field of ["answer", "salt", "digest", "verifier", "secret"]) assert.equal(field in challenge, false);
   }
-  assert.equal(await validateChallenge("CHALLENGE_GITHUB", "anything"), false);
+  const browser = browserFixture();
+  assert.equal(await validateChallenge("CHALLENGE_GITHUB", "synthetic unconfigured fixture", { fetchImpl: browser.fetchImpl, source: "discord" }), false);
   assert.equal(normalizeChallengeInput("  A.B  "), "a.b");
   assert.equal(normalizeChallengeInput("A, B"), "a, b");
 });
 
-test("unconfigured challenge UI stays fail-closed without exposing verifier setup", () => {
-  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  const appSource = readFileSync(resolve(root, "scripts/v2/app.mjs"), "utf8");
-  const html = readFileSync(resolve(root, "index.html"), "utf8");
-  assert.match(appSource, /input\.disabled = !canValidate/);
-  assert.match(appSource, /submit\.disabled = !canValidate/);
-  assert.match(appSource, /!activeChallenge\.verifier\.salt \|\| !activeChallenge\.verifier\.digest\) return/);
-  assert.match(appSource, /A verificação deste acesso está indisponível no momento\./);
-  assert.doesNotMatch(appSource, /o verificador não foi configurado/i);
-  assert.match(html, /data-challenge-submit/);
+test("unconfigured session and challenge stay fail-closed without exposing verifier setup", async () => {
+  const browser = browserFixture();
+  const session = await (await browser.fetchImpl("/api/session?source=instagram")).json();
+  assert.deepEqual(session.configured, { github: false, discord: false });
+  assert.deepEqual(session.grants, { github: false, discord: false });
+  const store = createUnlockStore();
+  store.replaceFromSession(session.grants);
+  assert.equal(getResourceAccess("HYBRID", "github", store).access, ACCESS.LOCK);
+  const response = await browser.fetchImpl("/api/challenge/github", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "instagram", answer: "synthetic candidate" }) });
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { ok: false, code: "unavailable" });
+  assert.equal(response.headers.get("Set-Cookie"), null);
+  assert.doesNotMatch(JSON.stringify(session), /salt|digest|SESSION_SECRET|synthetic candidate/);
 });
 
-test("challenge verifier accepts trim/case variants of a synthetic fixture only", async () => {
+test("server challenge accepts normalized synthetic fixture only and client cannot verify locally", async () => {
   const salt = "non-secret-test-salt";
   const fixture = "synthetic-fixture-token";
-  const bytes = new TextEncoder().encode(`${salt}:${normalizeChallengeInput(fixture)}`);
-  const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
-  const expected = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-  const definitions = {
-    TEST_ONLY: { verifier: { salt, digest: expected } },
-  };
-  assert.equal(await validateChallenge("TEST_ONLY", "  SYNTHETIC-FIXTURE-TOKEN  ", { definitions }), true);
-  assert.equal(await validateChallenge("TEST_ONLY", "synthetic fixture token", { definitions }), false);
+  const expected = await sha256Hex(`${salt}:${normalizeChallengeInput(fixture)}`);
+  const browser = browserFixture({ ...baseEdgeEnv, SESSION_SECRET: "synthetic-session-secret-for-architecture-only", CHALLENGE_GITHUB_SALT: salt, CHALLENGE_GITHUB_DIGEST: expected });
+  assert.equal(await validateChallenge("CHALLENGE_GITHUB", "  SYNTHETIC-FIXTURE-TOKEN  ", { fetchImpl: browser.fetchImpl, source: "discord" }), true);
+  assert.equal(await validateChallenge("CHALLENGE_GITHUB", "synthetic fixture token", { fetchImpl: browser.fetchImpl, source: "discord" }), false);
+  assert.equal((await browser.fetchImpl("/api/resource/github?source=discord")).status, 200);
+  assert.equal((await browser.fetchImpl("/api/resource/discord?source=instagram")).status, 403);
+  assert.ok(browser.calls.every(({ options }) => !options.headers?.Authorization));
+  assert.equal(await validateChallenge("CHALLENGE_GITHUB", fixture, { fetchImpl: async () => Response.json({ ok: true, granted: true, resourceId: "discord" }) }), false);
 });
 
 test("device profile and runtime quality degrade decoration only", () => {
@@ -193,16 +237,12 @@ test("GitHub integration normalizes public data and omits credentials", async ()
   const storage = new MemoryStorage();
   const fetchImpl = async (url, options) => {
     calls.push({ url, options });
-    if (url.endsWith("/users/CristianoRFB")) return {
-      ok: true,
-      json: async () => ({ login: "CristianoRFB", name: "Public Name", bio: "Public bio |", avatar_url: "https://avatars.githubusercontent.com/u/1?v=4", html_url: "https://github.com/CristianoRFB" }),
-    };
     return {
       ok: true,
-      json: async () => [
-        { name: "CristianoRFB", fork: false, archived: false, html_url: "https://github.com/CristianoRFB/CristianoRFB", language: "Markdown", description: "Profile README" },
-        { name: "public-project", fork: false, archived: false, html_url: "https://github.com/CristianoRFB/public-project", language: "TypeScript", description: "Public description", updated_at: "2026-01-01T00:00:00Z" },
-      ],
+      json: async () => ({ ok: true, profile: { login: "Fixture", name: "Public Name", bio: "Public bio |", avatarUrl: "https://avatars.githubusercontent.com/u/1?v=4", htmlUrl: "https://github.com/Fixture" }, projects: [
+        { slug: "unselected-public-project", title: "Uncurated project", url: "https://github.com/Fixture/unselected", language: "Markdown" },
+        { slug: "sistema-de-banca", url: "https://github.com/Fixture/selected", updatedAt: "2026-01-01T00:00:00Z" },
+      ] }),
     };
   };
   const profile = await loadPublicProfile({ storage, fetchImpl });
@@ -210,30 +250,40 @@ test("GitHub integration normalizes public data and omits credentials", async ()
   assert.equal(profile.name, "Public Name");
   assert.equal(profile.bio, "Public bio");
   assert.equal(profile.avatarUrl, "https://avatars.githubusercontent.com/u/1?v=4");
-  assert.equal(projects[0].slug, "public-project");
-  assert.equal(projects.length, 1);
-  assert.equal(calls.every(({ options }) => options.credentials === "omit"), true);
+  assert.equal(projects[0].slug, "sistema-de-banca");
+  assert.equal(projects[0].url, "https://github.com/Fixture/selected");
+  assert.equal(projects.find((project) => project.slug === "unselected-public-project"), undefined);
+  assert.equal(calls.every(({ url }) => url === "/api/content/professional?source=professional"), true);
+  assert.equal(calls.every(({ options }) => options.credentials === "same-origin"), true);
   assert.equal(calls.every(({ options }) => !Object.keys(options.headers).some((name) => name.toLowerCase() === "authorization")), true);
 });
 
-test("GitHub API failure uses static profile and project fallbacks", async () => {
+test("GitHub API failure keeps safe profile and curated project fallbacks without exposing civil identity", async () => {
   const storage = new MemoryStorage();
   const profile = await loadPublicProfile({ storage, fetchImpl: async () => { throw new Error("offline"); } });
   const projects = await loadPublicProjects({ storage, fetchImpl: async () => { throw new Error("offline"); } });
-  assert.equal(profile.login, "CristianoRFB");
+  assert.equal(profile.name, "");
   assert.doesNotMatch(profile.bio, /\|\s*$/);
-  assert.equal(profile.avatarUrl, "https://avatars.githubusercontent.com/u/198788328?v=4");
+  assert.equal(profile.avatarUrl, null);
+  assert.equal(profile.htmlUrl, null);
+  assert.doesNotMatch(JSON.stringify(profile), /Cristiano|Zvekt7|Sete/);
   assert.ok(projects.some((project) => project.slug === "sistema-de-banca"));
+  assert.ok(projects.every((project) => project.url === ""));
 });
 
-test("cached GitHub bio is normalized before it reaches the visitor", async () => {
+test("legacy cached civil data is ignored and new API bio is normalized before rendering", async () => {
   const storage = new MemoryStorage();
   storage.setItem("sv7:github-public:v2:profile", JSON.stringify({
     savedAt: Date.now(),
-    value: { login: "CristianoRFB", name: "Public Name", bio: "Cached public bio |" },
+    value: { login: "Fixture", name: "Stale public name", bio: "Poisoned cached public bio |" },
   }));
-  const profile = await loadPublicProfile({ storage, fetchImpl: async () => { throw new Error("cache should be used"); } });
-  assert.equal(profile.bio, "Cached public bio");
+  let calls = 0;
+  const profile = await loadPublicProfile({ storage, fetchImpl: async () => { calls++; return Response.json({ ok: true, profile: { name: "Fresh API name", bio: "Fresh public bio |" } }); } });
+  assert.equal(profile.name, "Fresh API name");
+  assert.equal(profile.bio, "Fresh public bio");
+  assert.equal(calls, 1);
+  assert.equal(storage.reads, 0);
+  assert.equal(storage.writes, 1);
 });
 
 test("Lanyard makes no request without a configured Discord ID", async () => {
@@ -243,35 +293,33 @@ test("Lanyard makes no request without a configured Discord ID", async () => {
   assert.equal(called, false);
 });
 
-test("disabled Spotify fallback does not expose setup details to visitors", () => {
-  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  const appSource = readFileSync(resolve(root, "scripts/v2/app.mjs"), "utf8");
+test("disabled Spotify fallback does not expose setup details to visitors", async () => {
   assert.equal(LANYARD_CONFIG.userId, "");
   assert.equal("note" in LANYARD_CONFIG, false);
-  assert.doesNotMatch(appSource, /LANYARD_CONFIG\.note|ID público do Discord/i);
+  const browser = browserFixture();
+  const session = await (await browser.fetchImpl("/api/session?source=discord")).json();
+  assert.deepEqual(session.lanyard, { available: false });
+  assert.equal(await loadSpotifyActivity({ enabled: true, source: "discord", fetchImpl: browser.fetchImpl }), null);
+  assert.doesNotMatch(JSON.stringify(session.lanyard), /userId|LANYARD|configuration|note/);
 });
 
 test("Spotify activity requires a real active track and album artwork", async () => {
-  const payload = { success: true, data: { spotify: {
-    track_id: "track-id", song: "Track", artist: "Artist", album: "Album",
-    album_art_url: "https://i.scdn.co/image/example",
-  } } };
-  const activity = await loadSpotifyActivity({ userId: "12345678901234567", fetchImpl: async () => ({ ok: true, json: async () => payload }) });
+  const payload = { ok: true, available: true, spotify: {
+    title: "Synthetic Track", artist: "Synthetic Artist", album: "Synthetic Album", isListening: true,
+    imageUrl: "https://i.scdn.co/image/fixture", trackUrl: `https://open.spotify.com/track/${"A".repeat(22)}`,
+  } };
+  const load = (body) => loadSpotifyActivity({ enabled: true, source: "discord", fetchImpl: async () => Response.json(body) });
+  const activity = await load(payload);
   assert.equal(activity.isListening, true);
-  assert.equal(activity.imageUrl, payload.data.spotify.album_art_url);
-  assert.equal(activity.trackUrl, "https://open.spotify.com/track/track-id");
-  const empty = await loadSpotifyActivity({ userId: "12345678901234567", fetchImpl: async () => ({ ok: true, json: async () => ({ success: true, data: { spotify: null } }) }) });
+  assert.equal(activity.imageUrl, payload.spotify.imageUrl);
+  assert.equal(activity.trackUrl, payload.spotify.trackUrl);
+  const empty = await load({ ok: true, available: true, spotify: null });
   assert.equal(empty, null);
-  const incomplete = await loadSpotifyActivity({ userId: "12345678901234567", fetchImpl: async () => ({
-    ok: true,
-    json: async () => ({ success: true, data: { spotify: { track_id: "track-id", song: "", artist: "Artist", album_art_url: "https://i.scdn.co/image/example" } } }),
-  }) });
+  const incomplete = await load({ ...payload, spotify: { ...payload.spotify, title: "" } });
   assert.equal(incomplete, null);
-  const untrustedArtwork = await loadSpotifyActivity({ userId: "12345678901234567", fetchImpl: async () => ({
-    ok: true,
-    json: async () => ({ success: true, data: { spotify: { track_id: "track-id", song: "Track", artist: "Artist", album_art_url: "https://example.com/art.jpg" } } }),
-  }) });
+  const untrustedArtwork = await load({ ...payload, spotify: { ...payload.spotify, imageUrl: "https://untrusted.example/art.jpg" } });
   assert.equal(untrustedArtwork, null);
+  assert.equal(await load({ ...payload, spotify: { ...payload.spotify, isListening: false } }), null);
 });
 
 test("static shell, source of truth, and legacy inventory are present", () => {
@@ -282,7 +330,7 @@ test("static shell, source of truth, and legacy inventory are present", () => {
   assert.match(html, /lang="pt-BR"/);
   assert.match(html, /data-challenge-dialog/);
   assert.match(html, /data-nav-list/);
-  assert.doesNotMatch(html, /images\/social\/svetke-profile-icon/);
+  assert.match(html, /data-challenge-submit/);
   assert.equal(inventory.total, 30);
   assert.equal(inventory.configuredHttpsHref, 9);
   assert.equal(inventory.placeholders, 21);
@@ -300,7 +348,8 @@ test("legacy entries use the required classification and preserve related config
   assert.ok(inventory.entries.filter((entry) => entry.classification === "VALID_URL").every((entry) => /^https:\/\//.test(entry.href)));
   assert.ok(inventory.entries.filter((entry) => entry.classification === "PLACEHOLDER").every((entry) => entry.href === "#"));
   assert.equal(inventory.relatedSourceFindings.find((item) => item.id === "youtube-channel").href, RESOURCE_CATALOG.youtube.href);
-  assert.equal(inventory.relatedSourceFindings.find((item) => item.id === "linkedin-profile").href, RESOURCE_CATALOG.linkedin.href);
+  assert.equal(inventory.relatedSourceFindings.find((item) => item.id === "linkedin-profile").href, professionalContent.resources.linkedin.href);
+  assert.equal(RESOURCE_CATALOG.linkedin.href, null);
   assert.equal(inventory.relatedSourceFindings.find((item) => item.id === "tiktok-historical-mapping").classification, "UNKNOWN");
 });
 
