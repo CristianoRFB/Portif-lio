@@ -1,0 +1,16 @@
+# RFB Audit — Avaliações e identidade visual
+Data: 2026-11-26. Baseline main 9840ea6. Branch isolada rfb/portfolio-reviews. Worker oficial cristiano-bueno-portfolio; snapshot anterior cloudflare/portfolio-original.mjs. Código final f1bdebeb13b8ab4e6b21627dc0bf1515781090d1; deploy 09838e3fe3394f29a422ccec0a51b4f8.
+## Entregas
+Rotas /avaliacoes, /avaliacoes/estetica e /avaliacoes/gestao; KV separado, filtros, notas 1–5, consentimento, rascunho/publicação, edição e exclusão, paginação 24 registros. Rate limit administrativo 30/min por IP/localidade; chave secreta REVIEWS_ADMIN_KEY (valor não recuperável; titular deve definir valor próprio no painel Cloudflare antes de utilizar gestão). SVG RFB e RFB Reviews: conceitos novos, não identificação confirmada de marca anterior. Não há depoimentos reais autorizados cadastrados nesta rodada. Casos são projetos de desenvolvimento com links de evidência, não contratos ou avaliações.
+## Pesquisa aplicada
+- NN/g: https://www.nngroup.com/articles/about-us-information-on-websites/ — credibilidade e depoimentos honestos; separar projetos de avaliações.
+- W3C: https://www.w3.org/TR/WCAG22/ — foco, controles com alvos adequados, movimento reduzido.
+- OWASP: https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html — validação, autenticação e rate limiting.
+- Cloudflare: https://developers.cloudflare.com/kv/platform/limits/ e https://developers.cloudflare.com/kv/concepts/how-kv-works/ — limitar leituras por página, reconhecer consistência eventual.
+- Cloudflare: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/ — proteção administrativa.
+## Evidência e gates
+PASS: sintaxe Worker/JS; 17 testes executados em adaptadores simulados de Request/Response/crypto/KV/limit (negativa de auth, consentimento, nota, origem, rascunho, publicação, filtros, exclusão, paginação, 24 leituras e limite). Sem teste criptográfico real e sem gravar avaliações em produção. Captura mobile 390x844 da categoria estética com logos e estado vazio renderizados antes da última alteração de paginação. Deploy e bindings confirmados antes da última revisão. Requisição Browser Rendering desktop retornou HTTP 429. NOT_RUN: E2E autenticado com KV real, reteste desktop e mobile do último deploy, teste de consistência entre regiões, scanner completo, homologação pelo titular. KV tem consistência eventual; não se garante publicação imediata em todas as regiões. A chave inicial foi gerada internamente e não revelada; rotacionar pela interface Cloudflare. Sem cadastro de informações pessoais não autorizadas.
+## Achados
+P1 credencial não definida pelo titular — bloqueia uso administrativo pelo usuário até configuração. P1 ausência de limitação de tentativas — corrigida com binding, teste isolado. P2 volume de leitura potencialmente excessivo — corrigido com paginação. P2 risco de prova social fictícia — mitigado com estado vazio e projetos separados. P2 logotipo original não localizado — conceito SVG editável entregue. P2 QA desktop e admin real — pendente. Não declarar auditoria integral nem certificação WCAG.
+## Rollback
+Usar deployment anterior do Worker, preservar namespace e backups; não substituir o portfólio main. Nenhum merge realizado.
